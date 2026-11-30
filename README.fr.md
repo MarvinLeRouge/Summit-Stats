@@ -212,7 +212,7 @@ Un stack de développement complet est fourni via Docker Compose :
 | `postgres` | PostgreSQL 16 | `127.0.0.1:5433` |
 | `redis` | Redis 7 | `127.0.0.1:6379` |
 | `queue` | Worker de file Laravel | non exposé |
-| `vite` | Serveur Vite (HMR) | `127.0.0.1:5174` |
+| `vite` | Serveur Vite (HMR), à la demande : `docker compose --profile vite up -d vite` | `127.0.0.1:5174` |
 
 **Prérequis :** une instance Traefik locale doit être en cours d'exécution et attachée au réseau Docker `traefik-public`. Ajouter l'entrée suivante dans `/etc/hosts` :
 
@@ -226,9 +226,10 @@ cp .env.example .env
 docker compose up -d --build
 docker compose exec app php artisan migrate
 docker compose exec app php artisan db:seed --class=UserSeeder   # crée l'utilisateur défini dans .env
+docker compose run --rm vite sh -c "npm ci --prefer-offline && npm run build"   # assets compilés dans public/build
 ```
 
-L'application est alors disponible sur `http://summit-stats.marvinlerouge.local`.
+L'application est alors disponible sur `http://summit-stats.marvinlerouge.local`. Elle sert les assets compilés : relancer la ligne de build ci-dessus après une modification du frontend. `vite` ne démarre pas avec la stack : tant qu'il tourne, Laravel charge les assets depuis ce serveur et la CSP stricte (`script-src 'self'`) les bloque, la page reste blanche.
 
 > Note : PostgreSQL est utilisé dans Docker. SQLite (`:memory:`) est réservé aux tests unitaires et feature.
 

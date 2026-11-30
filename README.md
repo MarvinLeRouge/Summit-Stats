@@ -211,7 +211,7 @@ A full development stack is provided via Docker Compose:
 | `postgres` | PostgreSQL 16 | `127.0.0.1:5433` |
 | `redis` | Redis 7 | `127.0.0.1:6379` |
 | `queue` | Laravel queue worker | not exposed |
-| `vite` | Vite dev server (HMR) | `127.0.0.1:5174` |
+| `vite` | Vite dev server (HMR), on demand: `docker compose --profile vite up -d vite` | `127.0.0.1:5174` |
 
 **Prerequisites:** a local Traefik instance must be running and attached to the `traefik-public` Docker network. Add the following entry to `/etc/hosts`:
 
@@ -225,9 +225,10 @@ cp .env.example .env
 docker compose up -d --build
 docker compose exec app php artisan migrate
 docker compose exec app php artisan db:seed --class=UserSeeder   # creates the user defined in .env
+docker compose run --rm vite sh -c "npm ci --prefer-offline && npm run build"   # compiled assets in public/build
 ```
 
-The app is then available at `http://summit-stats.marvinlerouge.local`.
+The app is then available at `http://summit-stats.marvinlerouge.local`. It serves the compiled assets: rerun the build line above after a frontend change. `vite` does not start with the stack: while it runs, Laravel loads the assets from it and the strict CSP (`script-src 'self'`) blocks them, so the page stays blank.
 
 > Note: PostgreSQL is used in Docker. SQLite (`:memory:`) is used only for unit/feature tests.
 

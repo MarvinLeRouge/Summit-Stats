@@ -80,6 +80,7 @@ Full plan: `docs/work-in-progress/v4-action-plan.md` (local file, not tracked in
 - [x] CI-004 - Raise the coverage floor from 80% to 85% (gates and docs)
 - [x] CI-005 - Scan staged changes for secrets with gitleaks in the pre-commit hook
 - [x] CI-006 - Run one deploy at a time (concurrency group), so close merges no longer remove each other's containers
+- [x] CHORE-007 - Remove hammerjs, unused since chartjs-plugin-zoom 3 (native pointer events)
 
 ## Section 6 - Observability
 

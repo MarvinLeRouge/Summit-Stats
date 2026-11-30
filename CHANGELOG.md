@@ -317,6 +317,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Bump the npm-minor-patch group across 1 directory with 8 updates
 
+- Update CHANGELOG.md (#210)
+
+- Remove hammerjs, unused since chartjs-plugin-zoom 3 (CHORE-007)
+
 
 ### Fixed
 

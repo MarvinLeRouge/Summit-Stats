@@ -37,7 +37,6 @@
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import axios from 'axios';
 import { Chart, registerables } from 'chart.js';
-import 'hammerjs';
 import zoomPlugin from 'chartjs-plugin-zoom';
 
 Chart.register(...registerables, zoomPlugin);

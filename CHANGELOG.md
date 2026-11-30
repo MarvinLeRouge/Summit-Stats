@@ -321,6 +321,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Remove hammerjs, unused since chartjs-plugin-zoom 3 (CHORE-007)
 
+- Start the vite dev server on demand only (CHORE-008)
+
 
 ### Fixed
 

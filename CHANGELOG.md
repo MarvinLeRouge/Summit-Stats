@@ -370,6 +370,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Keep the health check test working with laravel 12.73 (FIX-005)
 
+- Resolve the app upstream through docker dns (FIX-006)
+
 ## [3.0.0] — 2026-04-02
 
 ### Added

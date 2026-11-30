@@ -81,6 +81,7 @@ Full plan: `docs/work-in-progress/v4-action-plan.md` (local file, not tracked in
 - [x] CI-005 - Scan staged changes for secrets with gitleaks in the pre-commit hook
 - [x] CI-006 - Run one deploy at a time (concurrency group), so close merges no longer remove each other's containers
 - [x] CHORE-007 - Remove hammerjs, unused since chartjs-plugin-zoom 3 (native pointer events)
+- [x] FIX-006 - Resolve the app upstream through Docker DNS in nginx, so recreating the app container no longer leaves nginx on a stale IP (502)
 
 ## Section 6 - Observability
 

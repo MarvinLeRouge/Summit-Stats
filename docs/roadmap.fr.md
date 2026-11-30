@@ -81,6 +81,7 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] CI-005 - Analyser les modifications indexées avec gitleaks dans le hook pre-commit
 - [x] CI-006 - Un seul déploiement à la fois (groupe concurrency), pour que deux merges rapprochés ne suppriment plus les conteneurs l'un de l'autre
 - [x] CHORE-007 - Retirer hammerjs, inutile depuis chartjs-plugin-zoom 3 (Pointer Events natifs)
+- [x] FIX-006 - Résoudre l'upstream app via le DNS Docker dans nginx, pour que la recréation du conteneur app ne laisse plus nginx sur une IP périmée (502)
 
 ## Section 6 - Observabilité
 

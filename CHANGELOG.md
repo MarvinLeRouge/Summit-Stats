@@ -307,6 +307,16 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Bump composer from 2.8 to 2.10
 
+- Update CHANGELOG.md (#205)
+
+- Bump laravel/framework
+
+- Bump vitest from 5.1.1 to 5.1.2 in the vitest group
+
+- Bump chartjs-plugin-zoom from 2.2.0 to 3.0.2
+
+- Bump the npm-minor-patch group across 1 directory with 8 updates
+
 
 ### Fixed
 

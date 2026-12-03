@@ -83,6 +83,7 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] CHORE-007 - Retirer hammerjs, inutile depuis chartjs-plugin-zoom 3 (Pointer Events natifs)
 - [x] FIX-006 - Résoudre l'upstream app via le DNS Docker dans nginx, pour que la recréation du conteneur app ne laisse plus nginx sur une IP périmée (502)
 - [x] CHORE-008 - Ne démarrer le serveur Vite de dev qu'à la demande (profil compose) : tant qu'il tournait, la CSP stricte bloquait ses assets et la page locale restait blanche
+- [x] FIX-007 - Corriger l'avis critique cross-spawn (GHSA-ghv9-86vm-4v8m, injection de commande sous Windows) dans le lockfile npm : cross-spawn 7.0.6 -> 7.1.2, lockfile seulement, la porte d'audit de la CI allait faire échouer chaque PR
 
 ## Section 6 - Observabilité
 

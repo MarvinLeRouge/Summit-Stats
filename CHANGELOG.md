@@ -374,6 +374,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Resolve the app upstream through docker dns (FIX-006)
 
+- Patch the critical cross-spawn advisory (FIX-007)
+
 ## [3.0.0] — 2026-04-02
 
 ### Added

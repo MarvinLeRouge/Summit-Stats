@@ -18,6 +18,8 @@
 | `GET` | `/api/stats` | Bearer | Progression data for charts |
 | `POST` | `/api/{tunnelPath}` | None | Sentry relay for browser error events, see [operations](../operations.md#error-tracking-sentry) |
 
+Activity routes and `/api/stats` only see the logged-in user's activities: an activity id owned by someone else answers `404`, like a missing one.
+
 **Example: `/api/stats`**
 
 ```

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Activity;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -64,4 +65,20 @@ it('returns 422 if comment exceeds the maximum length', function () {
         'comment' => str_repeat('a', 5001),
         'gpx_file' => $gpxFile,
     ])->assertUnprocessable();
+});
+
+it('assigns the uploaded activity to the logged-in user', function () {
+    $file = new UploadedFile(base_path('tests/Fixtures/gpx/real_track.gpx'), 'real_track.gpx', 'application/gpx+xml', null, true);
+
+    // the SSE stream closes one output buffer: give it its own so PHPUnit's stays intact
+    ob_start();
+    $this->post('/api/activities', [
+        'gpx_file' => $file,
+        'title' => 'Ma sortie',
+        'type' => 'trail',
+        'environment' => 'montagne',
+        'date' => '2024-03-15',
+    ])->streamedContent();
+
+    expect(Activity::sole()->user_id)->toBe($this->user->id);
 });

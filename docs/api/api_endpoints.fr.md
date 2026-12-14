@@ -18,6 +18,8 @@
 | `GET` | `/api/stats` | Bearer | Données de progression pour graphes |
 | `POST` | `/api/{tunnelPath}` | Aucune | Relais Sentry des erreurs du navigateur, voir [opérations](../operations.fr.md#suivi-des-erreurs-sentry) |
 
+Les routes d'activités et `/api/stats` ne voient que les activités de l'utilisateur connecté : l'id d'une activité appartenant à un autre répond `404`, comme une activité inexistante.
+
 **Exemple : `/api/stats`**
 
 ```

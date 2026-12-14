@@ -77,7 +77,7 @@ Axios is configured in `bootstrap.js` with a Bearer token interceptor. Upload pr
 
 PostgreSQL 16 in development and production (Docker container), SQLite `:memory:` in tests. Three core tables:
 
-- `activities` - metadata + all 22 aggregated stats
+- `activities` - owner (`user_id`, cascade delete with the user) + metadata + all 22 aggregated stats
 - `segments` - one row per ascent/flat/descent section, referencing track point indices
 - `track_points` - raw GPS data (lat/lon/ele/time/distance/order), used for the map and elevation profile
 

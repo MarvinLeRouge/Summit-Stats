@@ -26,6 +26,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Log in with email and password (FEAT-004)
 
+- Restrict every activity to its owner (FEAT-005)
+
 
 ### Changed
 

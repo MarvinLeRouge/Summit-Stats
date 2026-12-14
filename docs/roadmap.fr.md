@@ -97,5 +97,5 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 Corrections des trois points de la section "Considérations multi-utilisateurs" du README, nécessaires avant que la Phase 2 ajoute une seconde identité.
 
 - [x] FEAT-004 - Se connecter par email et mot de passe au lieu du mot de passe du premier utilisateur (API, page de login, E2E)
-- [ ] FEAT-005 - Propriété des activités : `user_id` sur les activités (les existantes rattachées à l'utilisateur actuel), liste, détail, tracé et stats limités au propriétaire, 404 pour l'activité d'un autre
+- [x] FEAT-005 - Propriété des activités : `user_id` sur les activités (les existantes rattachées à l'utilisateur actuel), liste, détail, tracé et stats limités au propriétaire, 404 pour l'activité d'un autre
 - [ ] FEAT-006 - Authentification SPA Sanctum par cookie (cookie de session HttpOnly, CSRF), à la place du token Bearer gardé en localStorage et de sa durée de 30 jours

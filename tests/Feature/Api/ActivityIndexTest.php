@@ -9,7 +9,7 @@ beforeEach(function () {
 });
 
 it('returns paginated list of activities', function () {
-    Activity::factory()->count(5)->create();
+    Activity::factory()->for($this->user)->count(5)->create();
 
     $this->withToken($this->token)
         ->getJson('/api/activities')
@@ -25,8 +25,8 @@ it('returns paginated list of activities', function () {
 });
 
 it('filters activities by type', function () {
-    Activity::factory()->create(['type' => 'trail']);
-    Activity::factory()->create(['type' => 'randonnee']);
+    Activity::factory()->for($this->user)->create(['type' => 'trail']);
+    Activity::factory()->for($this->user)->create(['type' => 'randonnee']);
 
     $response = $this->withToken($this->token)
         ->getJson('/api/activities?type=trail')
@@ -37,8 +37,8 @@ it('filters activities by type', function () {
 });
 
 it('filters activities by environment', function () {
-    Activity::factory()->create(['environment' => 'montagne']);
-    Activity::factory()->create(['environment' => 'urbain']);
+    Activity::factory()->for($this->user)->create(['environment' => 'montagne']);
+    Activity::factory()->for($this->user)->create(['environment' => 'urbain']);
 
     $response = $this->withToken($this->token)
         ->getJson('/api/activities?environment=montagne')
@@ -48,9 +48,9 @@ it('filters activities by environment', function () {
 });
 
 it('filters activities by date range', function () {
-    Activity::factory()->create(['date' => '2024-01-15']);
-    Activity::factory()->create(['date' => '2024-06-15']);
-    Activity::factory()->create(['date' => '2024-12-15']);
+    Activity::factory()->for($this->user)->create(['date' => '2024-01-15']);
+    Activity::factory()->for($this->user)->create(['date' => '2024-06-15']);
+    Activity::factory()->for($this->user)->create(['date' => '2024-12-15']);
 
     $response = $this->withToken($this->token)
         ->getJson('/api/activities?date_from=2024-03-01&date_to=2024-09-01')

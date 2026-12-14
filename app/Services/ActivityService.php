@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Activity;
+use App\Models\User;
 use App\Services\Gpx\ElevationEnrichmentService;
 use App\Services\Gpx\GpxAnalysisOrchestrator;
 use Illuminate\Http\UploadedFile;
@@ -17,18 +18,18 @@ class ActivityService
     ) {}
 
     /**
-     * Stocke un fichier GPX, analyse la trace et persiste l'activité avec ses segments et points.
+     * Stocke un fichier GPX, analyse la trace et persiste l'activité de $owner avec ses segments et points.
      *
      * @param  array{title: string, type: string, environment: string, date: string, comment: string|null}  $metadata
      */
-    public function store(array $metadata, UploadedFile $gpxFile, ?callable $onProgress = null): Activity
+    public function store(User $owner, array $metadata, UploadedFile $gpxFile, ?callable $onProgress = null): Activity
     {
         $path = 'gpx/'.Str::random(40).'.gpx';
         $absolutePath = Storage::disk('local')->path($path);
         $this->copyGpxFile($gpxFile->getPathname(), $absolutePath);
         $analysis = $this->orchestrator->analyze($absolutePath, $onProgress);
 
-        $activity = Activity::create([
+        $activity = $owner->activities()->create([
             ...$metadata,
             'gpx_path' => $path,
             ...$analysis['activity_stats'],

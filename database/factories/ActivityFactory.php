@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ActivityFactory extends Factory
@@ -14,6 +15,7 @@ class ActivityFactory extends Factory
         $pctFlat = round(100 - $pctAscent - $pctDescent, 1);
 
         return [
+            'user_id' => User::factory(),
             'title' => $this->faker->sentence(3),
             'type' => $this->faker->randomElement(['randonnee', 'trail']),
             'environment' => $this->faker->randomElement(['urbain', 'campagne', 'montagne']),

@@ -12,7 +12,7 @@ beforeEach(function () {
 });
 
 it('deletes activity and its segments and GPX file', function () {
-    $activity = Activity::factory()->create(['gpx_path' => 'gpx/trace.gpx']);
+    $activity = Activity::factory()->for($this->user)->create(['gpx_path' => 'gpx/trace.gpx']);
     Segment::factory()->count(3)->create(['activity_id' => $activity->id]);
     Storage::disk('local')->put('gpx/trace.gpx', 'fake gpx content');
 
@@ -32,7 +32,7 @@ it('returns 404 for unknown activity', function () {
 });
 
 it('returns 401 without token', function () {
-    $activity = Activity::factory()->create();
+    $activity = Activity::factory()->for($this->user)->create();
 
     $this->deleteJson("/api/activities/{$activity->id}")
         ->assertUnauthorized();

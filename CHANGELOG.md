@@ -327,6 +327,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Start the vite dev server on demand only (CHORE-008)
 
+- Describe the parallel path-filtered ci jobs (DOCS-002)
+
 
 ### Fixed
 
@@ -379,6 +381,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Resolve the app upstream through docker dns (FIX-006)
 
 - Patch the critical cross-spawn advisory (FIX-007)
+
+- Patch the composer advisories failing the ci security gate (FIX-008)
 
 ## [3.0.0] — 2026-04-02
 

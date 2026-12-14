@@ -84,6 +84,7 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] FIX-006 - Résoudre l'upstream app via le DNS Docker dans nginx, pour que la recréation du conteneur app ne laisse plus nginx sur une IP périmée (502)
 - [x] CHORE-008 - Ne démarrer le serveur Vite de dev qu'à la demande (profil compose) : tant qu'il tournait, la CSP stricte bloquait ses assets et la page locale restait blanche
 - [x] FIX-007 - Corriger l'avis critique cross-spawn (GHSA-ghv9-86vm-4v8m, injection de commande sous Windows) dans le lockfile npm : cross-spawn 7.0.6 -> 7.1.2, lockfile seulement, la porte d'audit de la CI allait faire échouer chaque PR
+- [x] FIX-008 - Corriger les nouvelles alertes composer qui font échouer le contrôle de sécurité CI sur main (laravel/framework 13.46, symfony 8.2.1, guzzle 8.7, carbon 3.15.2, league/commonmark 2.10.12), lockfile uniquement
 
 ## Section 6 - Observabilité
 

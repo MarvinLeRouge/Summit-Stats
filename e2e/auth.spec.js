@@ -1,10 +1,17 @@
 import { test, expect } from '@playwright/test';
-import { getTestPassword } from './helpers/auth.js';
+import { getTestEmail, getTestPassword } from './helpers/auth.js';
+
+/** Fills the login form with the given credentials. */
+const fillLogin = async (page, email, password) => {
+    await page.getByPlaceholder('Email').fill(email);
+    await page.getByPlaceholder('Mot de passe').fill(password);
+};
 
 test.describe('authentication', () => {
-    test('login page renders the password input and submit button', async ({ page }) => {
+    test('login page renders the email and password inputs and submit button', async ({ page }) => {
         await page.goto('/login');
         await expect(page.getByRole('heading', { name: 'Summit Stats' })).toBeVisible();
+        await expect(page.getByPlaceholder('Email')).toBeVisible();
         await expect(page.getByPlaceholder('Mot de passe')).toBeVisible();
         await expect(page.getByRole('button', { name: 'Se connecter' })).toBeVisible();
     });
@@ -16,15 +23,15 @@ test.describe('authentication', () => {
 
     test('entering an invalid password shows an error message', async ({ page }) => {
         await page.goto('/login');
-        await page.getByPlaceholder('Mot de passe').fill('wrong-password-xyz');
+        await fillLogin(page, getTestEmail(), 'wrong-password-xyz');
         await page.getByRole('button', { name: 'Se connecter' }).click();
-        await expect(page.getByText('Mot de passe incorrect')).toBeVisible();
+        await expect(page.getByText('Email ou mot de passe incorrect')).toBeVisible();
     });
 
     test('entering a valid password redirects to the dashboard', async ({ page }) => {
         const password = getTestPassword();
         await page.goto('/login');
-        await page.getByPlaceholder('Mot de passe').fill(password);
+        await fillLogin(page, getTestEmail(), password);
         await page.getByRole('button', { name: 'Se connecter' }).click();
         await expect(page).toHaveURL('/');
         await expect(page.getByText('Progression')).toBeVisible();
@@ -33,7 +40,7 @@ test.describe('authentication', () => {
     test('pressing Enter in the input submits the form', async ({ page }) => {
         const password = getTestPassword();
         await page.goto('/login');
-        await page.getByPlaceholder('Mot de passe').fill(password);
+        await fillLogin(page, getTestEmail(), password);
         await page.getByPlaceholder('Mot de passe').press('Enter');
         await expect(page).toHaveURL('/');
     });
@@ -43,7 +50,7 @@ test.describe('authentication', () => {
         // Using TEST_TOKEN here would revoke it server-side and break all subsequent tests.
         const password = getTestPassword();
         await page.goto('/login');
-        await page.getByPlaceholder('Mot de passe').fill(password);
+        await fillLogin(page, getTestEmail(), password);
         await page.getByRole('button', { name: 'Se connecter' }).click();
         await expect(page).toHaveURL('/');
         await expect(page.getByRole('button', { name: 'Déconnexion' })).toBeVisible();

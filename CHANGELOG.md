@@ -24,6 +24,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Check database and redis on /health (FEAT-003)
 
+- Log in with email and password (FEAT-004)
+
 
 ### Changed
 

@@ -3,30 +3,74 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
 
-it('returns a token on successful login', function () {
-    User::factory()->create(['password' => bcrypt('secret123')]);
+function credentials(string $password = 'secret123', string $email = 'ada@example.com'): array
+{
+    return ['email' => $email, 'password' => $password];
+}
 
-    $this->postJson('/api/login', ['password' => 'secret123'])
+it('returns a token on successful login', function () {
+    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
+
+    $this->postJson('/api/login', credentials())
         ->assertOk()
         ->assertJsonStructure(['success', 'data' => ['token']]);
 });
 
 it('returns 401 on wrong password', function () {
-    User::factory()->create(['password' => bcrypt('secret123')]);
+    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
 
-    $this->postJson('/api/login', ['password' => 'wrong'])
+    $this->postJson('/api/login', credentials('wrong'))
         ->assertUnauthorized()
         ->assertJson(['success' => false]);
 });
 
 it('returns 422 when password is missing', function () {
-    $this->postJson('/api/login', [])
+    $this->postJson('/api/login', ['email' => 'ada@example.com'])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('password');
+});
+
+it('returns 422 when email is missing or invalid', function (array $payload) {
+    $this->postJson('/api/login', $payload)
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors('email');
+})->with([
+    'missing' => [['password' => 'secret123']],
+    'invalid' => [['email' => 'not-an-email', 'password' => 'secret123']],
+]);
+
+it('returns 422 when password exceeds the maximum length', function () {
+    $this->postJson('/api/login', credentials(str_repeat('a', 256)))
         ->assertUnprocessable();
 });
 
-it('returns 422 when password exceeds the maximum length', function () {
-    $this->postJson('/api/login', ['password' => str_repeat('a', 256)])
-        ->assertUnprocessable();
+it('logs in the user owning the email, not the first user', function () {
+    User::factory()->create(['email' => 'first@example.com', 'password' => bcrypt('first-pass')]);
+    $second = User::factory()->create(['email' => 'second@example.com', 'password' => bcrypt('second-pass')]);
+
+    $this->postJson('/api/login', credentials('first-pass', 'second@example.com'))
+        ->assertUnauthorized();
+
+    $this->postJson('/api/login', credentials('second-pass', 'second@example.com'))
+        ->assertOk();
+    expect($second->tokens()->count())->toBe(1);
+});
+
+it('matches the email case-insensitively', function () {
+    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
+
+    $this->postJson('/api/login', credentials('secret123', 'Ada@Example.COM'))
+        ->assertOk();
+});
+
+it('answers an unknown email exactly like a wrong password', function () {
+    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
+
+    $unknown = $this->postJson('/api/login', credentials('secret123', 'nobody@example.com'));
+    $wrong = $this->postJson('/api/login', credentials('wrong'));
+
+    $unknown->assertUnauthorized();
+    expect($unknown->json())->toBe($wrong->json());
 });
 
 it('revokes token on logout', function () {
@@ -47,13 +91,13 @@ it('returns 401 on logout without token', function () {
 });
 
 it('throttles login after too many attempts', function () {
-    User::factory()->create(['password' => bcrypt('secret123')]);
+    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
 
     for ($i = 0; $i < 5; $i++) {
-        $this->postJson('/api/login', ['password' => 'wrong']);
+        $this->postJson('/api/login', credentials('wrong'));
     }
 
-    $this->postJson('/api/login', ['password' => 'wrong'])
+    $this->postJson('/api/login', credentials('wrong'))
         ->assertStatus(429);
 });
 
@@ -79,9 +123,9 @@ it('does not reflect an unexpected origin in CORS headers', function () {
 it('logs a warning on failed login attempts', function () {
     Log::spy();
 
-    User::factory()->create(['password' => bcrypt('secret123')]);
+    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
 
-    $this->postJson('/api/login', ['password' => 'wrong']);
+    $this->postJson('/api/login', credentials('wrong'));
 
     Log::shouldHaveReceived('warning')->once();
 });

@@ -91,3 +91,11 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] FEAT-001 - Écrire les journaux de production en JSON (un objet par ligne sur stderr), messages de log constants avec contexte
 - [x] FEAT-002 - Remonter à Sentry les erreurs Laravel et frontend non gérées, événements frontend relayés par le backend
 - [x] FEAT-003 - Endpoint de santé `/health` qui vérifie la base de données et Redis
+
+## Section 7 - Prérequis multi-utilisateurs
+
+Corrections des trois points de la section "Considérations multi-utilisateurs" du README, nécessaires avant que la Phase 2 ajoute une seconde identité.
+
+- [x] FEAT-004 - Se connecter par email et mot de passe au lieu du mot de passe du premier utilisateur (API, page de login, E2E)
+- [ ] FEAT-005 - Propriété des activités : `user_id` sur les activités (les existantes rattachées à l'utilisateur actuel), liste, détail, tracé et stats limités au propriétaire, 404 pour l'activité d'un autre
+- [ ] FEAT-006 - Authentification SPA Sanctum par cookie (cookie de session HttpOnly, CSRF), à la place du token Bearer gardé en localStorage et de sa durée de 30 jours

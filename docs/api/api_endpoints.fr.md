@@ -6,7 +6,7 @@
 
 | Méthode | Route | Auth | Description |
 |---|---|---|---|
-| `POST` | `/api/login` | Aucune | Authentification par mot de passe, retourne un token Sanctum |
+| `POST` | `/api/login` | Aucune | Authentification par email et mot de passe, retourne un token Sanctum |
 | `POST` | `/api/logout` | Bearer | Révocation du token courant |
 | `POST` | `/api/activities` | Bearer | Import GPX + analyse automatique |
 | `GET` | `/api/activities` | Bearer | Liste paginée (filtres disponibles) |

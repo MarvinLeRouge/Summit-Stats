@@ -14,19 +14,32 @@ class LoginController extends Controller
 {
     use ApiResponse;
 
+    /** bcrypt hash of a random string, checked when the email is unknown (constant timing). */
+    private const DUMMY_HASH = '$2y$12$k.QhgQ6EAwkXOQJtNDhUj.MFoStVnFxAHjMeXiw63jXGe/teZ.TPO';
+
     /**
-     * Authenticates the single user by password and returns a Sanctum token.
+     * Authenticates a user by email and password and returns a Sanctum token.
+     *
+     * The email is matched case-insensitively. An unknown email and a wrong password
+     * get the same answer, and a password hash is checked in both cases so the response
+     * time does not tell them apart.
      */
     public function login(Request $request): JsonResponse
     {
-        $request->validate(['password' => 'required|string|max:255']);
+        $credentials = $request->validate([
+            'email' => 'required|email|max:255',
+            'password' => 'required|string|max:255',
+        ]);
 
-        $user = User::first();
+        // shortcut: the unique index on users.email is case-sensitive, so two emails differing only by case
+        // would make this lookup ambiguous; store emails lowercased once accounts can be created by users.
+        $user = User::whereRaw('lower(email) = ?', [mb_strtolower($credentials['email'])])->first();
+        $passwordHash = $user->password ?? self::DUMMY_HASH;
 
-        if (! $user || ! Hash::check($request->password, $user->password)) {
+        if (! Hash::check($credentials['password'], $passwordHash) || ! $user) {
             Log::warning('Failed login attempt', ['ip' => $request->ip()]);
 
-            return $this->error('Mot de passe incorrect.', 401);
+            return $this->error('Email ou mot de passe incorrect.', 401);
         }
 
         $token = $user->createToken('web')->plainTextToken;

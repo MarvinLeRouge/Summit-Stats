@@ -70,7 +70,7 @@ Full plan: `docs/work-in-progress/v4-action-plan.md` (local file, not tracked in
 - [x] FIX-004 - Run npm ci in the vite dev container so it stops rewriting package-lock.json
 - [x] FIX-005 - Keep the health check test working with Laravel 12.73 (partial DB mock), update the Laravel minor and patch group with Symfony held on 7.4
 - [x] CHORE-001 - Move to Node 26 LTS: `node:20-alpine` in the Dockerfile and the vite dev service, CI on 22, add `engines` (action majors handled with the cross-project actions task)
-- [ ] DOCS-002 - Update the README CI section: it describes sequential lint-then-tests, `ci.yml` now runs path-filtered parallel jobs behind the `ci-status` aggregator
+- [x] DOCS-002 - Update the README CI section: it describes sequential lint-then-tests, `ci.yml` now runs path-filtered parallel jobs behind the `ci-status` aggregator
 - [x] CHORE-002 - Load prod config from shared/env (app.env + secrets.env) instead of compose/.env.prod, single copy of the database password
 - [x] CI-002 - Move every GitHub Action to its current major pinned by commit SHA, changelog workflow on Node 26, Dependabot docker and github-actions entries
 - [x] CI-003 - Rename the deploy workflow to build-push-deploy.yml, two explicit jobs (Build & push, Deploy), no functional change

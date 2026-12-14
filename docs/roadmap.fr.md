@@ -70,7 +70,7 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] FIX-004 - Lancer npm ci dans le conteneur vite de dev pour qu'il ne réécrive plus package-lock.json
 - [x] FIX-005 - Garder le test du health check fonctionnel avec Laravel 12.73 (mock DB partiel), monter le groupe Laravel mineur et patch en gardant Symfony en 7.4
 - [x] CHORE-001 - Passer à Node 26 LTS : `node:20-alpine` dans le Dockerfile et le service vite de dev, CI en 22, ajout de `engines` (montées des actions traitées avec la tâche cross-project des actions)
-- [ ] DOCS-002 - Mettre à jour la section CI du README : elle décrit un enchaînement lint puis tests, alors que `ci.yml` lance des jobs parallèles filtrés par chemin derrière l'agrégateur `ci-status`
+- [x] DOCS-002 - Mettre à jour la section CI du README : elle décrit un enchaînement lint puis tests, alors que `ci.yml` lance des jobs parallèles filtrés par chemin derrière l'agrégateur `ci-status`
 - [x] CHORE-002 - Charger la config prod depuis shared/env (app.env + secrets.env) au lieu de compose/.env.prod, une seule copie du mot de passe de la base
 - [x] CI-002 - Passer chaque GitHub Action sur sa majeure actuelle épinglée par SHA de commit, workflow changelog sur Node 26, entrées Dependabot docker et github-actions
 - [x] CI-003 - Renommer le workflow de déploiement en build-push-deploy.yml, deux jobs explicites (Build & push, Deploy), sans changement fonctionnel

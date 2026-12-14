@@ -129,11 +129,19 @@ Les problèmes de style sont corrigés avant l'enregistrement du commit, ils n'a
 
 ### Workflow CI
 
-[`CI`](.github/workflows/ci.yml) est déclenché sur push et pull request vers `main` :
+[`CI`](.github/workflows/ci.yml) est déclenché sur les pull requests vers `main` et `v2`, sur les push vers ces branches (sauf changements purement documentaires : `docs/**` et `*.md`), et sur `workflow_dispatch` (utilisé par la PR du bot de changelog).
 
-1. Lint PHP (Pint) + lint JS (ESLint), exécuté **avant** les tests pour échouer rapidement sur les problèmes de style
-2. Tests backend PHP avec couverture (Pest + pcov), rapport envoyé à Codecov (flag `backend`)
-3. Tests unitaires frontend (Vitest), rapport envoyé à Codecov (flag `frontend`)
+Un job `changes` ([`dorny/paths-filter`](https://github.com/dorny/paths-filter)) détecte si le backend (`app/`, `config/`, `database/`, `routes/`, `tests/`, fichiers Composer...) ou le frontend (`resources/`, fichiers npm et Vite) a changé. Seuls les jobs du côté modifié tournent, tous en parallèle :
+
+| Job | Tourne quand | Contenu |
+|---|---|---|
+| `Backend: lint` | backend modifié | Pint (`--test`) et PHPStan |
+| `Backend: test` | backend modifié | Pest avec couverture pcov (`--min=85`), rapport envoyé à Codecov (flag `backend`) |
+| `Backend: security` | backend modifié | `composer audit` |
+| `Frontend: lint` | frontend modifié | ESLint |
+| `Frontend: test` | frontend modifié | Vitest avec couverture, rapport envoyé à Codecov (flag `frontend`) |
+| `Frontend: security` | frontend modifié | `npm audit --audit-level=critical` |
+| `CI status` | toujours | Agrégateur, check obligatoire du ruleset de `main` : échoue si un job ci-dessus a échoué ou a été annulé (un job sauté compte comme réussi) |
 
 Seuils de couverture (`codecov.yml`, bloquants) : projet 85 % (±2 %), patch 90 % (±5 %).
 
@@ -158,7 +166,7 @@ Seuils de couverture (`codecov.yml`, bloquants) : projet 85 % (±2 %), patch 90 
 
 ```
 push main
-    ├── CI ─────────── lint → tests → couverture
+    ├── CI ─────────── changes → lint / test / sécurité (parallèle) → CI status
     └── E2E ─────────── Playwright (stack Docker complet)
               │ workflow_run (succès uniquement)
               ▼

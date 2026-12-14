@@ -323,6 +323,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Start the vite dev server on demand only (CHORE-008)
 
+- Describe the parallel path-filtered ci jobs (DOCS-002)
+
 
 ### Fixed
 

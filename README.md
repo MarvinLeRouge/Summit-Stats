@@ -129,11 +129,19 @@ Style issues are auto-fixed before the commit is recorded, so they never reach C
 
 ### CI workflow
 
-[`CI`](.github/workflows/ci.yml) triggers on push and pull request to `main`:
+[`CI`](.github/workflows/ci.yml) triggers on pull requests to `main` and `v2`, on pushes to those branches (except docs-only changes: `docs/**` and `*.md`), and on `workflow_dispatch` (used by the changelog bot PR).
 
-1. PHP linting (Pint) + JS linting (ESLint), run **before** tests for fast failure on style issues
-2. PHP backend tests with coverage (Pest + pcov), report uploaded to Codecov (`backend` flag)
-3. Frontend unit tests (Vitest), report uploaded to Codecov (`frontend` flag)
+A `changes` job ([`dorny/paths-filter`](https://github.com/dorny/paths-filter)) detects whether the backend (`app/`, `config/`, `database/`, `routes/`, `tests/`, Composer files...) or the frontend (`resources/`, npm and Vite files) changed. Only the jobs of the changed side run, all in parallel:
+
+| Job | Runs when | Content |
+|---|---|---|
+| `Backend: lint` | backend changed | Pint (`--test`) and PHPStan |
+| `Backend: test` | backend changed | Pest with pcov coverage (`--min=85`), report uploaded to Codecov (`backend` flag) |
+| `Backend: security` | backend changed | `composer audit` |
+| `Frontend: lint` | frontend changed | ESLint |
+| `Frontend: test` | frontend changed | Vitest with coverage, report uploaded to Codecov (`frontend` flag) |
+| `Frontend: security` | frontend changed | `npm audit --audit-level=critical` |
+| `CI status` | always | Aggregator, the required status check of the `main` ruleset: fails if any job above failed or was cancelled (skipped jobs count as passed) |
 
 Coverage thresholds (`codecov.yml`, blocking): project 85% (±2%), patch 90% (±5%).
 
@@ -158,7 +166,7 @@ Coverage thresholds (`codecov.yml`, blocking): project 85% (±2%), patch 90% (±
 
 ```
 push main
-    ├── CI ─────────── lint → tests → coverage
+    ├── CI ─────────── changes → lint / test / security (parallel) → CI status
     └── E2E ─────────── Playwright (full Docker stack)
               │ workflow_run (success only)
               ▼

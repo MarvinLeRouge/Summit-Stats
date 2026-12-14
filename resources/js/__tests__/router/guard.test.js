@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { hasSession, markLoggedIn } from '@/helpers/session';
 
 /**
  * Tests for the navigation guard defined in router/index.js.
@@ -9,8 +10,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 /** Simulates the beforeEach guard logic from router/index.js. */
 const guard = (to) => {
-    const token = localStorage.getItem('sanctum_token');
-    if (to.meta.requiresAuth && !token) return '/login';
+    if (to.meta.requiresAuth && !hasSession()) return '/login';
 };
 
 describe('navigation guard', () => {
@@ -22,33 +22,33 @@ describe('navigation guard', () => {
         vi.restoreAllMocks();
     });
 
-    it('redirects to /login when no token is stored and route requires auth', () => {
+    it('redirects to /login when no session is recorded and route requires auth', () => {
         const to = { meta: { requiresAuth: true } };
         expect(guard(to)).toBe('/login');
     });
 
-    it('allows navigation when a token is present and route requires auth', () => {
-        localStorage.setItem('sanctum_token', 'test-token-123');
+    it('allows navigation when a session is recorded and route requires auth', () => {
+        markLoggedIn();
         const to = { meta: { requiresAuth: true } };
         expect(guard(to)).toBeUndefined();
     });
 
-    it('allows navigation to public routes without a token', () => {
+    it('allows navigation to public routes without a session', () => {
         const to = { meta: {} };
         expect(guard(to)).toBeUndefined();
     });
 
-    it('allows navigation to /login even without a token', () => {
+    it('allows navigation to /login even without a session', () => {
         const to = { path: '/login', meta: {} };
         expect(guard(to)).toBeUndefined();
     });
 
-    it('reads the token from localStorage on each call', () => {
+    it('reads the session hint on each call', () => {
         const to = { meta: { requiresAuth: true } };
 
         expect(guard(to)).toBe('/login');
 
-        localStorage.setItem('sanctum_token', 'fresh-token');
+        markLoggedIn();
         expect(guard(to)).toBeUndefined();
     });
 });

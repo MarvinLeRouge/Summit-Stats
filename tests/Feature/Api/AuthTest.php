@@ -3,17 +3,48 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
 
+/** Requests from the SPA origin are stateful (session cookie), see config/sanctum.php. */
+const SPA_ORIGIN = 'http://localhost';
+
+beforeEach(function () {
+    $this->withHeader('Origin', SPA_ORIGIN);
+});
+
 function credentials(string $password = 'secret123', string $email = 'ada@example.com'): array
 {
     return ['email' => $email, 'password' => $password];
 }
 
-it('returns a token on successful login', function () {
-    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
+it('opens a session on successful login, without handing out a token', function () {
+    $user = User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
 
     $this->postJson('/api/login', credentials())
         ->assertOk()
-        ->assertJsonStructure(['success', 'data' => ['token']]);
+        ->assertJsonPath('data.name', $user->name)
+        ->assertJsonMissingPath('data.token');
+
+    $this->assertAuthenticatedAs($user, 'web');
+    expect($user->tokens()->count())->toBe(0);
+});
+
+it('rotates the session id on login', function () {
+    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
+    $this->startSession();
+    $before = session()->getId();
+
+    $this->postJson('/api/login', credentials())->assertOk();
+
+    expect(session()->getId())->not->toBe($before);
+});
+
+it('refuses a login that does not come from the SPA', function () {
+    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
+
+    $this->withoutHeader('Origin')
+        ->postJson('/api/login', credentials())
+        ->assertStatus(400);
+
+    $this->assertGuest('web');
 });
 
 it('returns 401 on wrong password', function () {
@@ -53,7 +84,7 @@ it('logs in the user owning the email, not the first user', function () {
 
     $this->postJson('/api/login', credentials('second-pass', 'second@example.com'))
         ->assertOk();
-    expect($second->tokens()->count())->toBe(1);
+    $this->assertAuthenticatedAs($second, 'web');
 });
 
 it('matches the email case-insensitively', function () {
@@ -73,11 +104,21 @@ it('answers an unknown email exactly like a wrong password', function () {
     expect($unknown->json())->toBe($wrong->json());
 });
 
-it('revokes token on logout', function () {
+it('closes the session on logout', function () {
+    $user = User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
+    $this->postJson('/api/login', credentials())->assertOk();
+
+    $this->postJson('/api/logout')->assertNoContent();
+
+    $this->assertGuest('web');
+});
+
+it('revokes an API token on logout', function () {
     $user = User::factory()->create();
     $token = $user->createToken('web')->plainTextToken;
 
-    $this->withToken($token)
+    $this->withoutHeader('Origin')
+        ->withToken($token)
         ->postJson('/api/logout')
         ->assertNoContent();
 
@@ -128,4 +169,20 @@ it('logs a warning on failed login attempts', function () {
     $this->postJson('/api/login', credentials('wrong'));
 
     Log::shouldHaveReceived('warning')->once();
+});
+
+it('treats the host serving the request as a SPA origin', function () {
+    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
+
+    $this->withHeader('Origin', 'http://summit.test:8081')
+        ->postJson('http://summit.test:8081/api/login', credentials())
+        ->assertOk();
+});
+
+it('does not open a session for a foreign origin', function () {
+    User::factory()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
+
+    $this->withHeader('Origin', 'https://evil.example.com')
+        ->postJson('/api/login', credentials())
+        ->assertStatus(400);
 });

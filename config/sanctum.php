@@ -19,10 +19,11 @@ return [
     */
 
     'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
-        '%s%s',
+        '%s%s%s',
         'localhost,localhost:3000,127.0.0.1,127.0.0.1:8000,::1',
         Sanctum::currentApplicationUrlWithPort(),
-        // Sanctum::currentRequestHost(),
+        // The host serving the request: the SPA is same-origin, so its own host is always stateful
+        Sanctum::currentRequestHost(),
     ))),
 
     /*

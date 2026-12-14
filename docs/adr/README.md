@@ -15,3 +15,4 @@ reader-facing prose.
 | [0007](0007-osm-tile-proxy-cache.md) | Proxy and cache for OSM map tiles | 2026-04-02 |
 | [0008](0008-docker-compose-traefik-production.md) | Docker Compose and Traefik as the production deployment topology | 2026-04-02 |
 | [0009](0009-three-tier-automated-testing.md) | Three-tier automated testing: Pest, Vitest, Playwright | 2026-03-31 |
+| [0010](0010-sanctum-spa-session-cookie.md) | Sanctum SPA session cookie for the web app | 2026-12-14 |

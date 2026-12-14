@@ -101,6 +101,7 @@
  * @emits close - Emitted when the user cancels or closes the modal.
  */
 import { ref, computed } from 'vue';
+import { markLoggedOut } from '@/helpers/session';
 
 const emit = defineEmits(['uploaded', 'close']);
 
@@ -165,12 +166,19 @@ const submit = async () => {
     if (comment.value) form.append('comment', comment.value);
 
     try {
-        const token = localStorage.getItem('sanctum_token');
+        // Same-origin fetch: the browser sends the session cookie and Sec-Fetch-Site, which passes the CSRF check
         const response = await fetch('/api/activities', {
             method: 'POST',
-            headers: { Authorization: `Bearer ${token}` },
+            headers: { Accept: 'application/json' },
             body: form,
         });
+
+        // fetch bypasses the axios 401 interceptor (bootstrap.js): same handling for an expired session
+        if (response.status === 401) {
+            markLoggedOut();
+            window.location.href = '/login';
+            return;
+        }
 
         if (!response.ok) {
             const data = await response.json();

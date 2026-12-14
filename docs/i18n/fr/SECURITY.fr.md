@@ -33,5 +33,5 @@ Un accusé de réception sera envoyé sous 7 jours.
 
 Ce projet est un outil personnel mono-utilisateur. La surface d'attaque est intentionnellement limitée :
 - Pas d'inscription ni de formulaire exposé publiquement
-- Authentification par token Bearer Sanctum (utilisateur unique)
+- Authentification par la session SPA Sanctum (cookie HttpOnly, vérification CSRF) ; tokens Bearer réservés aux scripts
 - Aucune intégration tierce en dehors d'OpenTopoData (lecture seule, optionnelle)

@@ -37,9 +37,10 @@ export const getTestPassword = () => {
 };
 
 /**
- * Playwright fixture that opens any page with the Sanctum token already stored in
- * localStorage, bypassing the login UI. Mirrors bootstrap.js behaviour: the token is
- * injected via an init script so it is available before any page JS runs.
+ * Playwright fixture that opens any page already authenticated, bypassing the login UI
+ * (whose 5/min throttle the suite would exceed). Every request carries the Sanctum test
+ * token as a Bearer header, which the API accepts next to the session cookie, and the
+ * session hint of helpers/session.js is set before any page JS runs so the router lets it in.
  *
  * Usage:
  * ```js
@@ -51,9 +52,10 @@ export const test = base.extend({
     authenticatedPage: async ({ page }, use) => {
         const token = getTestToken();
 
-        await page.addInitScript((t) => {
-            localStorage.setItem('sanctum_token', t);
-        }, token);
+        await page.setExtraHTTPHeaders({ Authorization: `Bearer ${token}` });
+        await page.addInitScript(() => {
+            localStorage.setItem('summit_session', '1');
+        });
 
         await use(page);
     },

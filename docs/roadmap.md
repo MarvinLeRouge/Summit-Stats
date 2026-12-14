@@ -98,4 +98,4 @@ Fixes for the three points of the README "Multi-user considerations", required b
 
 - [x] FEAT-004 - Log in with email and password instead of the first user's password (API, login page, E2E)
 - [x] FEAT-005 - Activity ownership: `user_id` on activities (existing ones assigned to the current user), list, detail, track and stats limited to the owner, 404 for someone else's activity
-- [ ] FEAT-006 - Sanctum SPA cookie authentication (HttpOnly session cookie, CSRF), replacing the Bearer token kept in localStorage and its 30-day lifetime
+- [x] FEAT-006 - Sanctum SPA cookie authentication (HttpOnly session cookie, CSRF), replacing the Bearer token kept in localStorage and its 30-day lifetime

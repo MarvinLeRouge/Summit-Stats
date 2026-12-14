@@ -28,6 +28,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Restrict every activity to its owner (FEAT-005)
 
+- Authenticate the web app with the sanctum spa session cookie (FEAT-006)
+
 
 ### Changed
 

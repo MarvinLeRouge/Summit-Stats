@@ -185,7 +185,7 @@ The application runs on a VPS behind a shared Traefik reverse proxy, with images
 
 ## API endpoints
 
-REST routes under `/api`, all protected by Sanctum Bearer token except `/api/login` and the Sentry error relay. Full reference, including the `/api/stats` filtering example, in [docs/api/api_endpoints.md](docs/api/api_endpoints.md).
+REST routes under `/api`, all protected by Sanctum (session cookie for the web app, Bearer token for scripts) except `/api/login` and the Sentry error relay. Full reference, including the `/api/stats` filtering example, in [docs/api/api_endpoints.md](docs/api/api_endpoints.md).
 
 ---
 
@@ -291,9 +291,9 @@ Personal project with a dual purpose:
 
 Summit Stats is currently a single-user private tool by design (see [SECURITY.md](SECURITY.md)). A security audit (OWASP Top 10:2025 + ASVS 5.0) identified three points that are acceptable under this single-user model but **must** be addressed before Phase 2 of the roadmap (read-only sharing) introduces a second identity:
 
-- **Sanctum token storage**: the API token is kept in `localStorage` (`resources/js/bootstrap.js`), which is readable by any script running on the page. The strict CSP (`script-src 'self'`) and Vue's default output escaping keep the residual XSS risk low, but this is not a hard guarantee. Before opening the app to more than one identity, move to an httpOnly/secure Sanctum SPA cookie.
+- **Sanctum token storage**: resolved by FEAT-006. The web app authenticates with the Sanctum SPA session: an HttpOnly cookie scripts cannot read, CSRF-checked (`statefulApi()` in `bootstrap/app.php`). No token is stored in the browser any more; `localStorage` only keeps a non-secret "logged in" hint for the router.
 - **Object-level authorization (IDOR)**: resolved by FEAT-004 and FEAT-005. Login identifies the user by email, every activity has an owner (`activities.user_id`), `{activity}` only resolves to the logged-in user's activities (someone else's id answers 404, see `routes/api.php`), and the list and stats only cover the user's own activities.
-- **Token lifetime**: `SANCTUM_TOKEN_EXPIRATION` defaults to 30 days with no refresh/rotation mechanism, acceptable for a single trusted user. Shared or viewer accounts should use a shorter-lived token paired with a refresh flow.
+- **Token lifetime**: resolved by FEAT-006. The web session expires after `SESSION_LIFETIME` minutes of inactivity (120 by default) and its id is rotated at login. Bearer tokens remain for scripts only (created by `UserSeeder`, `SANCTUM_TOKEN_EXPIRATION`, 30 days).
 
 ---
 

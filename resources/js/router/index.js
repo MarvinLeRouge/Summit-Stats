@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { hasSession } from '@/helpers/session';
 
 const router = createRouter({
     history: createWebHistory(),
@@ -28,15 +29,14 @@ const router = createRouter({
 /**
  * Global navigation guard — redirects unauthenticated users to /login.
  *
- * Reads the Sanctum token from localStorage. Routes with `meta.requiresAuth`
+ * Reads the session hint (helpers/session.js). Routes with `meta.requiresAuth`
  * are protected; all others (e.g. /login) are publicly accessible.
  *
  * @param {import('vue-router').RouteLocationNormalized} to - Target route.
  * @returns {string|undefined} '/login' redirect path, or undefined to proceed.
  */
 router.beforeEach((to) => {
-    const token = localStorage.getItem('sanctum_token');
-    if (to.meta.requiresAuth && !token) return '/login';
+    if (to.meta.requiresAuth && !hasSession()) return '/login';
 });
 
 export default router;

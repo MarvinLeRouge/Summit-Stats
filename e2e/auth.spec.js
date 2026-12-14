@@ -45,9 +45,9 @@ test.describe('authentication', () => {
         await expect(page).toHaveURL('/');
     });
 
-    test('logout clears the token and redirects to /login', async ({ page }) => {
-        // Authenticate via the login UI to obtain a fresh session token.
-        // Using TEST_TOKEN here would revoke it server-side and break all subsequent tests.
+    test('logout closes the session and redirects to /login', async ({ page }) => {
+        // Authenticate via the login UI to open a fresh session.
+        // Logging out with TEST_TOKEN would revoke it server-side and break all subsequent tests.
         const password = getTestPassword();
         await page.goto('/login');
         await fillLogin(page, getTestEmail(), password);
@@ -57,7 +57,7 @@ test.describe('authentication', () => {
 
         await page.getByRole('button', { name: 'Déconnexion' }).click();
         await expect(page).toHaveURL('/login');
-        const stored = await page.evaluate(() => localStorage.getItem('sanctum_token'));
+        const stored = await page.evaluate(() => localStorage.getItem('summit_session'));
         expect(stored).toBeNull();
     });
 

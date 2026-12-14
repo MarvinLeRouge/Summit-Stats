@@ -66,10 +66,10 @@ resources/js/
 ├── components/    # Charts (Chart.js), map (Leaflet/vue-leaflet), upload form, nav
 ├── helpers/       # Formatting utilities
 ├── stores/        # Pinia store (activities + auth state)
-└── router/        # Vue Router, redirects to /login if no Bearer token
+└── router/        # Vue Router, redirects to /login without a session (helpers/session.js)
 ```
 
-Axios is configured in `bootstrap.js` with a Bearer token interceptor. Upload progress is tracked via Server-Sent Events.
+Axios is configured in `bootstrap.js`: the browser sends the HttpOnly session cookie, a 401 interceptor sends the user back to /login. Upload progress is tracked via Server-Sent Events.
 
 ---
 
@@ -85,4 +85,4 @@ PostgreSQL 16 in development and production (Docker container), SQLite `:memory:
 
 ## API
 
-REST routes under `/api`, protected by Laravel Sanctum Bearer token (except `POST /login`). Responses use the `ApiResponse` trait for a consistent JSON structure. The activity creation route streams upload progress via SSE. See [docs/api/](api/) for the endpoint reference.
+REST routes under `/api`, protected by Laravel Sanctum (session cookie for the web app, Bearer token for scripts; except `POST /login`). Responses use the `ApiResponse` trait for a consistent JSON structure. The activity creation route streams upload progress via SSE. See [docs/api/](api/) for the endpoint reference.

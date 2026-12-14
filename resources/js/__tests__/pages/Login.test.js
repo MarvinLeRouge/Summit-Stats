@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import axios from 'axios';
 import Login from '@/pages/Login.vue';
+import { hasSession } from '@/helpers/session';
 
 const push = vi.fn();
 vi.mock('vue-router', () => ({ useRouter: () => ({ push }) }));
@@ -32,8 +33,8 @@ describe('Login', () => {
         expect(button.element.disabled).toBe(false);
     });
 
-    it('sends email and password, stores the token and opens the dashboard', async () => {
-        axios.post.mockResolvedValueOnce({ data: { data: { token: 'tok-1' } } });
+    it('sends email and password, records the session and opens the dashboard', async () => {
+        axios.post.mockResolvedValueOnce({ data: { data: { name: 'Ada' } } });
         const wrapper = mount(Login);
 
         await fill(wrapper, ' ada@example.com ', 'secret123');
@@ -41,13 +42,13 @@ describe('Login', () => {
         await flushPromises();
 
         expect(axios.post).toHaveBeenCalledWith('login', { email: 'ada@example.com', password: 'secret123' });
-        expect(localStorage.getItem('sanctum_token')).toBe('tok-1');
-        expect(axios.defaults.headers.common.Authorization).toBe('Bearer tok-1');
+        expect(hasSession()).toBe(true);
+        expect(axios.defaults.headers.common.Authorization).toBeUndefined();
         expect(push).toHaveBeenCalledWith('/');
     });
 
     it('submits with Enter from the password field', async () => {
-        axios.post.mockResolvedValueOnce({ data: { data: { token: 'tok-2' } } });
+        axios.post.mockResolvedValueOnce({ data: { data: { name: 'Ada' } } });
         const wrapper = mount(Login);
 
         await fill(wrapper, 'ada@example.com', 'secret123');
@@ -78,7 +79,7 @@ describe('Login', () => {
         await flushPromises();
 
         expect(wrapper.find('[role="alert"]').text()).toBe(message);
-        expect(localStorage.getItem('sanctum_token')).toBeNull();
+        expect(hasSession()).toBe(false);
         expect(push).not.toHaveBeenCalled();
     });
 });

@@ -70,7 +70,7 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] FIX-004 - Lancer npm ci dans le conteneur vite de dev pour qu'il ne réécrive plus package-lock.json
 - [x] FIX-005 - Garder le test du health check fonctionnel avec Laravel 12.73 (mock DB partiel), monter le groupe Laravel mineur et patch en gardant Symfony en 7.4
 - [x] CHORE-001 - Passer à Node 26 LTS : `node:20-alpine` dans le Dockerfile et le service vite de dev, CI en 22, ajout de `engines` (montées des actions traitées avec la tâche cross-project des actions)
-- [ ] DOCS-002 - Mettre à jour la section CI du README : elle décrit un enchaînement lint puis tests, alors que `ci.yml` lance des jobs parallèles filtrés par chemin derrière l'agrégateur `ci-status`
+- [x] DOCS-002 - Mettre à jour la section CI du README : elle décrit un enchaînement lint puis tests, alors que `ci.yml` lance des jobs parallèles filtrés par chemin derrière l'agrégateur `ci-status`
 - [x] CHORE-002 - Charger la config prod depuis shared/env (app.env + secrets.env) au lieu de compose/.env.prod, une seule copie du mot de passe de la base
 - [x] CI-002 - Passer chaque GitHub Action sur sa majeure actuelle épinglée par SHA de commit, workflow changelog sur Node 26, entrées Dependabot docker et github-actions
 - [x] CI-003 - Renommer le workflow de déploiement en build-push-deploy.yml, deux jobs explicites (Build & push, Deploy), sans changement fonctionnel
@@ -84,6 +84,7 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] FIX-006 - Résoudre l'upstream app via le DNS Docker dans nginx, pour que la recréation du conteneur app ne laisse plus nginx sur une IP périmée (502)
 - [x] CHORE-008 - Ne démarrer le serveur Vite de dev qu'à la demande (profil compose) : tant qu'il tournait, la CSP stricte bloquait ses assets et la page locale restait blanche
 - [x] FIX-007 - Corriger l'avis critique cross-spawn (GHSA-ghv9-86vm-4v8m, injection de commande sous Windows) dans le lockfile npm : cross-spawn 7.0.6 -> 7.1.2, lockfile seulement, la porte d'audit de la CI allait faire échouer chaque PR
+- [x] FIX-008 - Corriger les nouvelles alertes composer qui font échouer le contrôle de sécurité CI sur main (laravel/framework 13.46, symfony 8.2.1, guzzle 8.7, carbon 3.15.2, league/commonmark 2.10.12), lockfile uniquement
 
 ## Section 6 - Observabilité
 

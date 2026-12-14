@@ -84,6 +84,7 @@ Full plan: `docs/work-in-progress/v4-action-plan.md` (local file, not tracked in
 - [x] FIX-006 - Resolve the app upstream through Docker DNS in nginx, so recreating the app container no longer leaves nginx on a stale IP (502)
 - [x] CHORE-008 - Start the Vite dev server on demand only (compose profile): while it ran, the strict CSP blocked its assets and the local page stayed blank
 - [x] FIX-007 - Patch the critical cross-spawn advisory (GHSA-ghv9-86vm-4v8m, command injection on Windows) in the npm lockfile: cross-spawn 7.0.6 -> 7.1.2, lockfile only, the CI audit gate would fail every PR
+- [x] FIX-008 - Patch the new composer advisories failing the CI security gate on main (laravel/framework 13.46, symfony 8.2.1, guzzle 8.7, carbon 3.15.2, league/commonmark 2.10.12), lockfile only
 
 ## Section 6 - Observability
 

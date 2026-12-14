@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
+        // Requests from the SPA origins (config/sanctum.php "stateful") get the session cookie and CSRF check
+        $middleware->statefulApi();
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         Integration::handles($exceptions);

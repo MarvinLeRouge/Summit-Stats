@@ -33,5 +33,5 @@ You can expect an acknowledgement within 7 days.
 
 This project is a single-user personal tool. The attack surface is intentionally limited:
 - No user registration or public-facing forms
-- Authentication via Sanctum Bearer token (single user)
+- Authentication via the Sanctum SPA session (HttpOnly cookie, CSRF-checked); Bearer tokens for scripts only
 - No third-party integrations beyond OpenTopoData (read-only, optional)

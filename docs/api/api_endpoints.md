@@ -6,16 +6,16 @@
 
 | Method | Route | Auth | Description |
 |---|---|---|---|
-| `POST` | `/api/login` | None | Authenticate with email and password, returns a Sanctum token |
-| `POST` | `/api/logout` | Bearer | Revoke the current token |
-| `POST` | `/api/activities` | Bearer | GPX import + automatic analysis |
-| `GET` | `/api/activities` | Bearer | Paginated list (filters available) |
-| `GET` | `/api/activities/{id}` | Bearer | Detail + segments |
-| `PUT` | `/api/activities/{id}` | Bearer | Update metadata |
-| `DELETE` | `/api/activities/{id}` | Bearer | Delete activity + GPX file |
-| `POST` | `/api/activities/{id}/recalculate` | Bearer | Recalculate stats from raw GPX |
-| `GET` | `/api/activities/{id}/track` | Bearer | Raw track points (map + elevation profile) |
-| `GET` | `/api/stats` | Bearer | Progression data for charts |
+| `POST` | `/api/login` | None | Authenticate with email and password, opens the session (HttpOnly cookie). Web app origin only, 400 otherwise |
+| `POST` | `/api/logout` | Session or Bearer | Close the session, or revoke the Bearer token used |
+| `POST` | `/api/activities` | Session or Bearer | GPX import + automatic analysis |
+| `GET` | `/api/activities` | Session or Bearer | Paginated list (filters available) |
+| `GET` | `/api/activities/{id}` | Session or Bearer | Detail + segments |
+| `PUT` | `/api/activities/{id}` | Session or Bearer | Update metadata |
+| `DELETE` | `/api/activities/{id}` | Session or Bearer | Delete activity + GPX file |
+| `POST` | `/api/activities/{id}/recalculate` | Session or Bearer | Recalculate stats from raw GPX |
+| `GET` | `/api/activities/{id}/track` | Session or Bearer | Raw track points (map + elevation profile) |
+| `GET` | `/api/stats` | Session or Bearer | Progression data for charts |
 | `POST` | `/api/{tunnelPath}` | None | Sentry relay for browser error events, see [operations](../operations.md#error-tracking-sentry) |
 
 Activity routes and `/api/stats` only see the logged-in user's activities: an activity id owned by someone else answers `404`, like a missing one.

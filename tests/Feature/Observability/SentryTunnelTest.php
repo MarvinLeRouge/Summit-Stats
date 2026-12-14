@@ -97,5 +97,5 @@ it('answers 502 when Sentry is unreachable', function () {
 });
 
 it('keeps the login route reachable', function () {
-    $this->postJson('/api/login', [])->assertUnprocessable();
+    $this->withHeader('Origin', 'http://localhost')->postJson('/api/login', [])->assertUnprocessable();
 });

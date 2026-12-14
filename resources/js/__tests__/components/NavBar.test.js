@@ -3,6 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import { createRouter, createWebHistory } from 'vue-router';
 import NavBar from '@/components/NavBar.vue';
 import axios from 'axios';
+import { hasSession, markLoggedIn } from '@/helpers/session';
 
 vi.mock('axios', () => ({
     default: {
@@ -53,9 +54,8 @@ describe('NavBar', () => {
         expect(wrapper.find('button').text()).toContain('Déconnexion');
     });
 
-    it('clears localStorage and axios auth header on logout', async () => {
-        localStorage.setItem('sanctum_token', 'tok-123');
-        axios.defaults.headers.common['Authorization'] = 'Bearer tok-123';
+    it('closes the session server-side and forgets the session hint on logout', async () => {
+        markLoggedIn();
 
         const router = makeRouter();
         await router.isReady();
@@ -64,8 +64,8 @@ describe('NavBar', () => {
         await wrapper.find('button').trigger('click');
         await flushPromises();
 
-        expect(localStorage.getItem('sanctum_token')).toBeNull();
-        expect(axios.defaults.headers.common['Authorization']).toBeUndefined();
+        expect(axios.post).toHaveBeenCalledWith('logout');
+        expect(hasSession()).toBe(false);
     });
 
     it('redirects to /login after logout', async () => {

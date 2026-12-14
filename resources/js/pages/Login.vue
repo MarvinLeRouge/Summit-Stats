@@ -48,11 +48,12 @@
  * Email and password login page.
  *
  * Sends the credentials to POST /api/login, retrieves a Sanctum token on success,
- * persists it to localStorage, and redirects to the dashboard.
+ * the server answers with an HttpOnly session cookie, then it redirects to the dashboard.
  */
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
+import { markLoggedIn } from '@/helpers/session';
 
 const email = ref('');
 const password = ref('');
@@ -72,10 +73,8 @@ const login = async () => {
     error.value = '';
 
     try {
-        const { data } = await axios.post('login', { email: email.value, password: password.value });
-        const token = data.data.token;
-        localStorage.setItem('sanctum_token', token);
-        axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+        await axios.post('login', { email: email.value, password: password.value });
+        markLoggedIn();
         router.push('/');
     } catch (err) {
         error.value =

@@ -26,12 +26,12 @@
 <script setup>
 import { useRouter } from 'vue-router';
 import axios from 'axios';
+import { markLoggedOut } from '@/helpers/session';
 
 const router = useRouter();
 
 /**
- * Revokes the Sanctum token server-side, clears it from localStorage and Axios headers,
- * then redirects to /login.
+ * Closes the session server-side, forgets the local session hint, then redirects to /login.
  *
  * @returns {Promise<void>}
  */
@@ -39,8 +39,7 @@ const logout = async () => {
     try {
         await axios.post('logout');
     } finally {
-        localStorage.removeItem('sanctum_token');
-        delete axios.defaults.headers.common['Authorization'];
+        markLoggedOut();
         router.push('/login');
     }
 };

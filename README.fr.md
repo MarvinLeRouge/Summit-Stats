@@ -177,7 +177,7 @@ L'application tourne sur un VPS derrière un reverse proxy Traefik partagé, ave
 
 ## Endpoints API
 
-Routes REST sous `/api`, toutes protégées par token Bearer Sanctum sauf `/api/login` et le relais d'erreurs Sentry. Référence complète, avec l'exemple de filtrage `/api/stats`, dans [docs/api/api_endpoints.fr.md](docs/api/api_endpoints.fr.md).
+Routes REST sous `/api`, toutes protégées par Sanctum (cookie de session pour l'application web, token Bearer pour les scripts) sauf `/api/login` et le relais d'erreurs Sentry. Référence complète, avec l'exemple de filtrage `/api/stats`, dans [docs/api/api_endpoints.fr.md](docs/api/api_endpoints.fr.md).
 
 ---
 
@@ -284,9 +284,9 @@ Projet personnel à double vocation :
 
 Summit Stats est actuellement un outil privé mono-utilisateur, par conception (voir [SECURITY.fr.md](docs/i18n/fr/SECURITY.fr.md)). Un audit de sécurité (OWASP Top 10:2025 + ASVS 5.0) a identifié trois points acceptables dans ce modèle mono-utilisateur mais qui **devront** être traités avant que la Phase 2 de la roadmap (partage en lecture seule) n'introduise une seconde identité :
 
-- **Stockage du token Sanctum** : le token API est conservé dans `localStorage` (`resources/js/bootstrap.js`), lisible par tout script exécuté sur la page. La CSP stricte (`script-src 'self'`) et l'échappement par défaut de Vue limitent le risque résiduel de XSS, mais ce n'est pas une garantie absolue. Avant d'ouvrir l'app à plusieurs identités, migrer vers un cookie SPA Sanctum httpOnly/secure.
+- **Stockage du token Sanctum** : résolu par FEAT-006. L'application web s'authentifie par la session SPA Sanctum : un cookie HttpOnly illisible par les scripts, avec vérification CSRF (`statefulApi()` dans `bootstrap/app.php`). Plus aucun token n'est stocké dans le navigateur ; `localStorage` ne garde qu'un indicateur non secret "connecté" pour le routeur.
 - **Autorisation au niveau objet (IDOR)** : résolu par FEAT-004 et FEAT-005. Le login identifie l'utilisateur par son email, chaque activité a un propriétaire (`activities.user_id`), `{activity}` ne se résout que vers les activités de l'utilisateur connecté (l'id d'un autre répond 404, voir `routes/api.php`), et la liste comme les stats ne couvrent que ses propres activités.
-- **Durée de vie du token** : `SANCTUM_TOKEN_EXPIRATION` vaut 30 jours par défaut, sans mécanisme de rotation/refresh, ce qui est acceptable pour un unique utilisateur de confiance. Les comptes partagés ou en lecture seule devront utiliser un token à durée de vie plus courte, associé à un flux de refresh.
+- **Durée de vie du token** : résolu par FEAT-006. La session web expire après `SESSION_LIFETIME` minutes d'inactivité (120 par défaut) et son identifiant change à chaque login. Les tokens Bearer restent réservés aux scripts (créés par `UserSeeder`, `SANCTUM_TOKEN_EXPIRATION`, 30 jours).
 
 ---
 

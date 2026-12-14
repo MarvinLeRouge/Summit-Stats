@@ -1,25 +1,21 @@
 /**
  * Axios bootstrap — configures base URL, default headers, and auth interceptors.
  *
- * Sets the Bearer token from localStorage on startup.
- * Redirects to /login and clears the stored token on any 401 response.
+ * Authentication rides on the Sanctum session cookie (HttpOnly, same origin), sent by the browser.
+ * Redirects to /login and forgets the session on any 401 response.
  */
 import axios from 'axios';
+import { markLoggedOut } from './helpers/session';
 
 axios.defaults.baseURL = '/api';
 axios.defaults.headers.common['Accept'] = 'application/json';
-
-const token = localStorage.getItem('sanctum_token');
-if (token) {
-    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-}
 
 // Intercepteur : redirection si 401
 axios.interceptors.response.use(
     (res) => res,
     (err) => {
         if (err.response?.status === 401 && window.location.pathname !== '/login') {
-            localStorage.removeItem('sanctum_token');
+            markLoggedOut();
             window.location.href = '/login';
         }
         return Promise.reject(err);

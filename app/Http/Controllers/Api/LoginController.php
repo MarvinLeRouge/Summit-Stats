@@ -7,8 +7,10 @@ use App\Http\Traits\ApiResponse;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class LoginController extends Controller
 {
@@ -18,14 +20,19 @@ class LoginController extends Controller
     private const DUMMY_HASH = '$2y$12$k.QhgQ6EAwkXOQJtNDhUj.MFoStVnFxAHjMeXiw63jXGe/teZ.TPO';
 
     /**
-     * Authenticates a user by email and password and returns a Sanctum token.
+     * Authenticates a user by email and password and opens a session (HttpOnly cookie).
      *
-     * The email is matched case-insensitively. An unknown email and a wrong password
-     * get the same answer, and a password hash is checked in both cases so the response
-     * time does not tell them apart.
+     * Only requests from the SPA origins are stateful, so others get a 400. The email is matched
+     * case-insensitively. An unknown email and a wrong password get the same answer, and a password
+     * hash is checked in both cases so the response time does not tell them apart. The session id is
+     * rotated on success.
      */
     public function login(Request $request): JsonResponse
     {
+        if (! $request->hasSession()) {
+            return $this->error('La connexion se fait depuis l\'application web.', 400);
+        }
+
         $credentials = $request->validate([
             'email' => 'required|email|max:255',
             'password' => 'required|string|max:255',
@@ -42,17 +49,28 @@ class LoginController extends Controller
             return $this->error('Email ou mot de passe incorrect.', 401);
         }
 
-        $token = $user->createToken('web')->plainTextToken;
+        Auth::guard('web')->login($user);
+        $request->session()->regenerate();
 
-        return $this->success(['token' => $token]);
+        return $this->success(['name' => $user->name]);
     }
 
     /**
-     * Revokes the current Sanctum token.
+     * Closes the session of a SPA request, or revokes the API token of a Bearer request.
      */
     public function logout(Request $request): JsonResponse
     {
-        $request->user()->currentAccessToken()->delete();
+        $token = $request->user()->currentAccessToken();
+
+        if ($token instanceof PersonalAccessToken) {
+            $token->delete();
+        }
+
+        if ($request->hasSession()) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        }
 
         return $this->noContent();
     }

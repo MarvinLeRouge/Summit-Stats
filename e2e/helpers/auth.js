@@ -13,6 +13,18 @@ export const getTestToken = () => {
 };
 
 /**
+ * Returns the test user email from the environment.
+ * Throws a clear error if the variable is missing.
+ *
+ * @returns {string}
+ */
+export const getTestEmail = () => {
+    const email = process.env.TEST_EMAIL;
+    if (!email) throw new Error('TEST_EMAIL environment variable is required to run E2E tests.');
+    return email;
+};
+
+/**
  * Returns the test user password from the environment.
  * Throws a clear error if the variable is missing.
  *

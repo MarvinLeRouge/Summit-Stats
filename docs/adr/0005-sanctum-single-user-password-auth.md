@@ -17,3 +17,7 @@ Use Laravel Sanctum for API authentication (Bearer tokens, no sessions, consiste
 - The attack surface stays intentionally minimal: one user, no public registration, no password reset flow (single operator, credentials managed via `.env`).
 - Password input required bounding (see V4 Phase 1 security hardening) since Laravel does not cap string length by default.
 - If multi-user support is ever needed (e.g. read-only sharing, see the V4 roadmap), this decision will need to be revisited.
+
+## Update (2026-12-14)
+
+FEAT-004 replaced the password-only login with email and password: the endpoint now looks up the user by email (case-insensitive) instead of taking the first user, as the first step towards a second identity. Unknown email and wrong password get the same 401 answer.

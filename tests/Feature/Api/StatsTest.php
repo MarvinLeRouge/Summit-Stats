@@ -10,7 +10,7 @@ beforeEach(function () {
 });
 
 it('returns progression data for a metric', function () {
-    $activity = Activity::factory()->create(['date' => '2024-06-15', 'type' => 'trail']);
+    $activity = Activity::factory()->for($this->user)->create(['date' => '2024-06-15', 'type' => 'trail']);
     Segment::factory()->create([
         'activity_id' => $activity->id,
         'type' => 'montee',
@@ -32,8 +32,8 @@ it('returns progression data for a metric', function () {
 });
 
 it('filters by activity type', function () {
-    $trail = Activity::factory()->create(['type' => 'trail', 'date' => '2024-06-15']);
-    $randonnee = Activity::factory()->create(['type' => 'randonnee', 'date' => '2024-06-16']);
+    $trail = Activity::factory()->for($this->user)->create(['type' => 'trail', 'date' => '2024-06-15']);
+    $randonnee = Activity::factory()->for($this->user)->create(['type' => 'randonnee', 'date' => '2024-06-16']);
 
     Segment::factory()->create(['activity_id' => $trail->id,     'type' => 'montee', 'avg_ascent_speed_mh' => 400.0, 'avg_slope_pct' => 20.0]);
     Segment::factory()->create(['activity_id' => $randonnee->id, 'type' => 'montee', 'avg_ascent_speed_mh' => 350.0, 'avg_slope_pct' => 20.0]);
@@ -46,7 +46,7 @@ it('filters by activity type', function () {
 });
 
 it('filters by slope interval', function () {
-    $activity = Activity::factory()->create(['date' => '2024-06-15']);
+    $activity = Activity::factory()->for($this->user)->create(['date' => '2024-06-15']);
 
     Segment::factory()->create(['activity_id' => $activity->id, 'type' => 'montee', 'avg_slope_pct' => 10.0, 'avg_ascent_speed_mh' => 300.0]);
     Segment::factory()->create(['activity_id' => $activity->id, 'type' => 'montee', 'avg_slope_pct' => 25.0, 'avg_ascent_speed_mh' => 400.0]);
@@ -78,8 +78,8 @@ it('returns empty data when no activities match filters', function () {
 });
 
 it('returns elevation_gain metric for activities', function () {
-    Activity::factory()->create(['date' => '2024-06-15', 'elevation_gain' => 500]);
-    Activity::factory()->create(['date' => '2024-07-15', 'elevation_gain' => 700]);
+    Activity::factory()->for($this->user)->create(['date' => '2024-06-15', 'elevation_gain' => 500]);
+    Activity::factory()->for($this->user)->create(['date' => '2024-07-15', 'elevation_gain' => 700]);
 
     $response = $this->withToken($this->token)
         ->getJson('/api/stats?metric=elevation_gain')
@@ -90,7 +90,7 @@ it('returns elevation_gain metric for activities', function () {
 });
 
 it('returns distance_km metric for activities', function () {
-    Activity::factory()->create(['date' => '2024-06-15', 'distance_km' => 10.5]);
+    Activity::factory()->for($this->user)->create(['date' => '2024-06-15', 'distance_km' => 10.5]);
 
     $response = $this->withToken($this->token)
         ->getJson('/api/stats?metric=distance_km')
@@ -101,7 +101,7 @@ it('returns distance_km metric for activities', function () {
 });
 
 it('returns elevation_gain filtered by slope', function () {
-    $activity = Activity::factory()->create(['date' => '2024-06-15']);
+    $activity = Activity::factory()->for($this->user)->create(['date' => '2024-06-15']);
     Segment::factory()->create(['activity_id' => $activity->id, 'avg_slope_pct' => 20.0]);
 
     $response = $this->withToken($this->token)
@@ -112,7 +112,7 @@ it('returns elevation_gain filtered by slope', function () {
 });
 
 it('returns avg_speed_moving_kmh metric', function () {
-    $activity = Activity::factory()->create(['date' => '2024-06-15', 'type' => 'trail']);
+    $activity = Activity::factory()->for($this->user)->create(['date' => '2024-06-15', 'type' => 'trail']);
     Segment::factory()->create([
         'activity_id' => $activity->id,
         'type' => 'montee',

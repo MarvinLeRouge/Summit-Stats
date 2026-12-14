@@ -77,7 +77,7 @@ Axios est configuré dans `bootstrap.js` avec un intercepteur de token Bearer. L
 
 PostgreSQL 16 en développement et en production (conteneur Docker), SQLite `:memory:` en tests. Trois tables principales :
 
-- `activities` - métadonnées + les 22 statistiques agrégées
+- `activities` - propriétaire (`user_id`, supprimé en cascade avec l'utilisateur) + métadonnées + les 22 statistiques agrégées
 - `segments` - une ligne par section montée/plat/descente, référençant les indices des points de trace
 - `track_points` - données GPS brutes (lat/lon/ele/time/distance/order), utilisées pour la carte et le profil altimétrique
 

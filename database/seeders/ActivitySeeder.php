@@ -39,6 +39,7 @@ class ActivitySeeder extends Seeder
         );
 
         $activity = $this->activityService->store(
+            owner: $user,
             metadata: [
                 'title' => 'Sortie test E2E',
                 'type' => 'trail',

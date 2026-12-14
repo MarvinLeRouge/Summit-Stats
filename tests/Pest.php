@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use App\Services\ActivityService;
 use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
@@ -13,6 +14,7 @@ function postActivityWithGpx(mixed $test, string $gpxPath, array $metadata = [])
 
     $service = app(ActivityService::class);
     $activity = $service->store(
+        auth()->user() ?? User::factory()->create(),
         array_merge([
             'title' => 'Test Activity',
             'type' => 'randonnee',

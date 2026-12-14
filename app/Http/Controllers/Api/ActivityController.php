@@ -9,6 +9,7 @@ use App\Http\Traits\ApiResponse;
 use App\Models\Activity;
 use App\Services\ActivityService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ActivityController extends Controller
@@ -23,11 +24,11 @@ class ActivityController extends Controller
     ) {}
 
     /**
-     * Retourne la liste paginée des activités avec filtres optionnels.
+     * Retourne la liste paginée des activités de l'utilisateur connecté avec filtres optionnels.
      */
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        $activities = Activity::query()
+        $activities = $request->user()->activities()
             ->when(request('type'), fn ($q, $v) => $q->where('type', $v))
             ->when(request('environment'), fn ($q, $v) => $q->where('environment', $v))
             ->when(request('date_from'), fn ($q, $v) => $q->whereDate('date', '>=', $v))
@@ -73,6 +74,7 @@ class ActivityController extends Controller
                 }
 
                 $activity = $this->activityService->store(
+                    $request->user(),
                     $request->only('title', 'type', 'environment', 'date', 'comment'),
                     $request->file('gpx_file'),
                     function (int $percent) use ($sendEvent, $needsEnrichment) {

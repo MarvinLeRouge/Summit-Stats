@@ -10,7 +10,7 @@ beforeEach(function () {
 });
 
 it('returns activity detail with segments', function () {
-    $activity = Activity::factory()->create();
+    $activity = Activity::factory()->for($this->user)->create();
     Segment::factory()->count(3)->create(['activity_id' => $activity->id]);
 
     $response = $this->withToken($this->token)
@@ -35,7 +35,7 @@ it('returns 404 for unknown activity', function () {
 });
 
 it('returns 401 without token', function () {
-    $activity = Activity::factory()->create();
+    $activity = Activity::factory()->for($this->user)->create();
 
     $this->getJson("/api/activities/{$activity->id}")
         ->assertUnauthorized();

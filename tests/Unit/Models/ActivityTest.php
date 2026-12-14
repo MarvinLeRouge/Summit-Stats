@@ -2,6 +2,7 @@
 
 use App\Models\Activity;
 use App\Models\Segment;
+use App\Models\User;
 use Illuminate\Support\Carbon;
 
 it('has segments relation', function () {
@@ -40,4 +41,11 @@ it('casts numeric fields as correct types', function () {
     expect($activity->distance_km)->toBeFloat();
     expect($activity->elevation_gain)->toBeInt();
     expect($activity->duration_seconds)->toBeInt();
+});
+
+it('belongs to a user who owns many activities', function () {
+    $activity = Activity::factory()->create();
+
+    expect($activity->user)->toBeInstanceOf(User::class)
+        ->and($activity->user->activities->pluck('id')->all())->toBe([$activity->id]);
 });

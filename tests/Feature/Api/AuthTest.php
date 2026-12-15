@@ -21,10 +21,17 @@ it('opens a session on successful login, without handing out a token', function 
     $this->postJson('/api/login', credentials())
         ->assertOk()
         ->assertJsonPath('data.name', $user->name)
+        ->assertJsonPath('data.role', 'owner')
         ->assertJsonMissingPath('data.token');
 
     $this->assertAuthenticatedAs($user, 'web');
     expect($user->tokens()->count())->toBe(0);
+});
+
+it('returns the viewer role on login', function () {
+    User::factory()->viewer()->create(['email' => 'ada@example.com', 'password' => bcrypt('secret123')]);
+
+    $this->postJson('/api/login', credentials())->assertOk()->assertJsonPath('data.role', 'viewer');
 });
 
 it('rotates the session id on login', function () {

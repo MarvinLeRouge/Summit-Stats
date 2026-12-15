@@ -26,6 +26,7 @@ class UserSeeder extends Seeder
             [
                 'name' => env('APP_USER_NAME', 'Summit Stats User'),
                 'password' => bcrypt($password),
+                'role' => 'owner',
             ]
         );
 

@@ -29,6 +29,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -52,6 +53,14 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Whether the user owns data and may write it ("owner" role), as opposed to a read-only "viewer".
+     */
+    public function isOwner(): bool
+    {
+        return $this->role === 'owner';
     }
 
     /**

@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\ActivityController;
 use App\Http\Controllers\Api\LoginController;
 use App\Http\Controllers\Api\SentryTunnelController;
 use App\Http\Controllers\Api\StatsController;
+use App\Models\Activity;
 use Illuminate\Support\Facades\Route;
 
 Route::post('login', [LoginController::class, 'login'])->middleware('throttle:login');
@@ -20,8 +21,12 @@ Route::bind('activity', function (string $id) {
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('logout', [LoginController::class, 'logout']);
     // Activities
-    Route::apiResource('activities', ActivityController::class);
-    Route::post('activities/{activity}/recalculate', [ActivityController::class, 'recalculate']);
+    // Writes are checked by ActivityPolicy: viewers are read-only, owners write their own activities
+    Route::apiResource('activities', ActivityController::class)
+        ->middlewareFor('store', 'can:create,'.Activity::class)
+        ->middlewareFor('update', 'can:update,activity')
+        ->middlewareFor('destroy', 'can:delete,activity');
+    Route::post('activities/{activity}/recalculate', [ActivityController::class, 'recalculate'])->middleware('can:update,activity');
     Route::get('/activities/{activity}/track', [ActivityController::class, 'track']);
     // Stats
     Route::get('stats', [StatsController::class, 'index']);

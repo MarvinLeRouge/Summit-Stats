@@ -30,6 +30,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Authenticate the web app with the sanctum spa session cookie (FEAT-006)
 
+- Add read-only viewer role and viewer management commands
+
 
 ### Changed
 

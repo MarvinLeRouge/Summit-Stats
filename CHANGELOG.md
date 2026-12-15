@@ -396,6 +396,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Hide internal fields from activity responses (FEAT-008)
 
+- Keep same-titled activities in progression stats (FEAT-008)
+
 ## [3.0.0] — 2026-04-02
 
 ### Added

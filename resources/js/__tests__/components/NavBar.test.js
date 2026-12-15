@@ -78,4 +78,19 @@ describe('NavBar', () => {
 
         expect(router.currentRoute.value.path).toBe('/login');
     });
+
+    it('shows a read-only banner to a viewer only', async () => {
+        const router = makeRouter();
+        await router.isReady();
+
+        expect(
+            mount(NavBar, { global: { plugins: [router] } })
+                .find('[role="status"]')
+                .exists()
+        ).toBe(false);
+
+        markLoggedIn('viewer');
+        const wrapper = mount(NavBar, { global: { plugins: [router] } });
+        expect(wrapper.find('[role="status"]').text()).toContain('Lecture seule');
+    });
 });

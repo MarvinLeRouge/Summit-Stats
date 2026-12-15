@@ -296,6 +296,8 @@ Summit Stats est actuellement un outil privé mono-utilisateur, par conception (
 - **Autorisation au niveau objet (IDOR)** : résolu par FEAT-004 et FEAT-005. Le login identifie l'utilisateur par son email, chaque activité a un propriétaire (`activities.user_id`), `{activity}` ne se résout que vers les activités de l'utilisateur connecté (l'id d'un autre répond 404, voir `routes/api.php`), et la liste comme les stats ne couvrent que ses propres activités.
 - **Durée de vie du token** : résolu par FEAT-006. La session web expire après `SESSION_LIFETIME` minutes d'inactivité (120 par défaut) et son identifiant change à chaque login. Les tokens Bearer restent réservés aux scripts (créés par `UserSeeder`, `SANCTUM_TOKEN_EXPIRATION`, 30 jours).
 
+**Lecteurs en lecture seule (Phase 2a, FEAT-007 à FEAT-009).** En plus du propriétaire, l'application a désormais des comptes `viewer`, créés et révoqués en ligne de commande (`php artisan viewer:create`, `viewer:revoke`, aucun endpoint d'inscription). Le propriétaire partage chaque activité avec les lecteurs de son choix depuis sa page de détail ("Partagé avec"). Un lecteur ne voit que les activités partagées avec lui (liste, détail, carte, stats), tout autre id répond 404, et toutes les routes d'écriture (import, modification, suppression, recalcul, partage) répondent 403, contrôlées par `ActivityPolicy`. Les lecteurs ne se voient jamais entre eux et ne voient pas les listes de partage. Le rôle gardé dans le navigateur ne fait que masquer des boutons ; l'API reste l'autorité. Voir l'[ADR 0011](docs/adr/0011-per-viewer-activity-sharing.md).
+
 ---
 
 ## 🗺️ Roadmap

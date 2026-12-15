@@ -19,7 +19,7 @@
                     </p>
                     <p v-if="activity.comment" class="text-gray-600 text-sm mt-2 italic">{{ activity.comment }}</p>
                 </div>
-                <div class="flex gap-3">
+                <div v-if="!viewer" class="flex gap-3">
                     <button
                         :disabled="recalculating"
                         class="text-sm text-blue-600 hover:text-blue-800 disabled:opacity-50"
@@ -30,6 +30,9 @@
                     <button class="text-sm text-red-500 hover:text-red-700" @click="confirmDelete">Supprimer</button>
                 </div>
             </div>
+
+            <!-- Partage : l'API ne renvoie viewers qu'au propriétaire de l'activité -->
+            <ActivitySharing v-if="activity.viewers" :activity-id="activity.id" :shared-with="activity.viewers" />
 
             <!-- Stats globales -->
             <div class="mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wide">Général</div>
@@ -251,7 +254,8 @@
  * Displays 22 aggregated metrics grouped by category (global stats, ascent speeds,
  * flat/descent speeds, slope distribution). The elevation profile and OSM map are
  * collapsible panels; hovering the profile emits coordinates that move a map marker.
- * Supports on-demand stat recalculation and activity deletion (with confirmation).
+ * Supports on-demand stat recalculation and activity deletion (with confirmation), hidden from
+ * read-only viewers, and the owner's "Shared with" panel.
  */
 import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -261,6 +265,8 @@ import StatCard from '@/components/StatCard.vue';
 import PctBar from '@/components/PctBar.vue';
 import ElevationProfile from '@/components/ElevationProfile.vue';
 import TrackMap from '@/components/TrackMap.vue';
+import ActivitySharing from '@/components/ActivitySharing.vue';
+import { isViewer } from '@/helpers/session';
 
 const route = useRoute();
 const router = useRouter();
@@ -272,6 +278,7 @@ const showMap = ref(false);
 const pctMode = ref('total');
 const hastiming = computed(() => !!activity.value?.duration_seconds);
 const hoveredPoint = ref(null);
+const viewer = isViewer();
 
 const pctModes = [
     { value: 'total', label: '% du trajet total' },
@@ -373,7 +380,8 @@ const recalculate = async () => {
     recalculating.value = true;
     try {
         const { data } = await axios.post(`/activities/${activity.value.id}/recalculate`);
-        activity.value = data.data;
+        // The recalculate answer has no share list: keep the one from the detail
+        activity.value = { ...data.data, viewers: activity.value.viewers };
     } finally {
         recalculating.value = false;
     }

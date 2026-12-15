@@ -20,15 +20,24 @@
             </div>
             <button class="text-sm text-gray-400 hover:text-red-500" @click="logout">Déconnexion</button>
         </div>
+        <div
+            v-if="viewer"
+            role="status"
+            class="bg-amber-50 border-t border-amber-200 text-amber-800 text-sm text-center py-1.5"
+        >
+            Lecture seule : vous consultez les sorties partagées avec vous.
+        </div>
     </nav>
 </template>
 
 <script setup>
 import { useRouter } from 'vue-router';
 import axios from 'axios';
-import { markLoggedOut } from '@/helpers/session';
+import { isViewer, markLoggedOut } from '@/helpers/session';
 
 const router = useRouter();
+// Read once: a role change means a new login, which remounts the app shell after /login
+const viewer = isViewer();
 
 /**
  * Closes the session server-side, forgets the local session hint, then redirects to /login.

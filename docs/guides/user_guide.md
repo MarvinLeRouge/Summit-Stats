@@ -67,3 +67,17 @@ data:
 The activity list is paginated and filterable the same way as the
 progression dashboard, with summary stats shown per activity so you can
 scan your history at a glance before opening a specific one.
+
+## Sharing activities
+
+As the owner, open an activity: the "Partagé avec" (Shared with) panel lists
+the viewer accounts with a checkbox each. Ticking or unticking a box saves
+immediately; if saving fails, the boxes go back to their previous state and
+an error is shown. Viewer accounts are created by the administrator with
+`php artisan viewer:create`.
+
+## Read-only access
+
+A viewer account shows a "Lecture seule" (read-only) banner under the menu.
+It lists only the activities shared with it, with full stats, profile, map
+and progression charts, but no import, edit, delete or recalculate buttons.

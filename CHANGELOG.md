@@ -34,6 +34,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Share activities with chosen viewers
 
+- Add read-only viewer mode and activity sharing panel
+
 
 ### Changed
 

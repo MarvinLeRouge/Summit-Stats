@@ -1,8 +1,9 @@
 <template>
     <div class="max-w-6xl mx-auto px-4 py-8">
         <div class="flex items-center justify-between mb-6">
-            <h1 class="text-2xl font-bold text-gray-800">Mes sorties</h1>
+            <h1 class="text-2xl font-bold text-gray-800">{{ viewer ? 'Sorties partagées' : 'Mes sorties' }}</h1>
             <button
+                v-if="!viewer"
                 class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700"
                 @click="showForm = true"
             >
@@ -56,7 +57,11 @@
             <div v-if="store.loading" class="p-8 text-center text-gray-400">Chargement...</div>
 
             <div v-else-if="store.activities.length === 0" class="p-8 text-center text-gray-400">
-                Aucune sortie trouvée. Importez votre première trace GPX !
+                {{
+                    viewer
+                        ? 'Aucune sortie partagée avec vous.'
+                        : 'Aucune sortie trouvée. Importez votre première trace GPX !'
+                }}
             </div>
 
             <table v-else class="w-full text-sm">
@@ -124,7 +129,7 @@
         </div>
     </div>
 
-    <GpxUploadForm v-if="showForm" @close="showForm = false" @uploaded="onUploaded" />
+    <GpxUploadForm v-if="showForm && !viewer" @close="showForm = false" @uploaded="onUploaded" />
     <Toast ref="toast" />
 </template>
 
@@ -134,7 +139,7 @@
  *
  * Filter state is stored in the URL query string (type, environment, date_from, date_to, page),
  * allowing browser history navigation. The Pinia store is re-fetched on every route query change.
- * Includes the GPX upload modal and a success Toast notification.
+ * Includes the GPX upload modal and a success Toast notification, both hidden from read-only viewers.
  */
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -142,12 +147,14 @@ import { useActivitiesStore } from '@/stores/activities';
 import { formatDate, formatDistance, formatDuration, formatElevation, formatSpeed } from '@/helpers/format';
 import GpxUploadForm from '@/components/GpxUploadForm.vue';
 import Toast from '@/components/Toast.vue';
+import { isViewer } from '@/helpers/session';
 
 const route = useRoute();
 const router = useRouter();
 const store = useActivitiesStore();
 const toast = ref(null);
 const showForm = ref(false);
+const viewer = isViewer();
 
 // Filtres lus depuis l'URL
 const filters = computed(() => ({

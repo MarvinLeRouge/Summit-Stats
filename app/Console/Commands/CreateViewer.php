@@ -43,7 +43,7 @@ class CreateViewer extends Command
             return self::FAILURE;
         }
 
-        User::create([...$input, 'role' => 'viewer']);
+        (new User($input))->forceFill(['role' => 'viewer'])->save();
         $this->info("Viewer {$input['email']} created.");
 
         return self::SUCCESS;

@@ -390,6 +390,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Patch the composer advisories failing the ci security gate (FIX-008)
 
+- Stop seeding the default owner test account (FEAT-007)
+
+- Stop mass-assigning the user role (FEAT-007)
+
 ## [3.0.0] — 2026-04-02
 
 ### Added

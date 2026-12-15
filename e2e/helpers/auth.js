@@ -61,4 +61,23 @@ export const test = base.extend({
     },
 });
 
+/**
+ * Same as authenticatedPage, for the read-only viewer seeded by the E2E workflow (one activity shared
+ * with it). Skips the test when TEST_VIEWER_TOKEN is not set, e.g. a local stack without that seed.
+ */
+export const viewerTest = base.extend({
+    viewerPage: async ({ page }, use, testInfo) => {
+        const token = process.env.TEST_VIEWER_TOKEN;
+        testInfo.skip(!token, 'TEST_VIEWER_TOKEN is not set');
+
+        await page.setExtraHTTPHeaders({ Authorization: `Bearer ${token}` });
+        await page.addInitScript(() => {
+            localStorage.setItem('summit_session', '1');
+            localStorage.setItem('summit_role', 'viewer');
+        });
+
+        await use(page);
+    },
+});
+
 export { expect } from '@playwright/test';

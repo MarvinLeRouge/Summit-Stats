@@ -47,8 +47,7 @@
 /**
  * Email and password login page.
  *
- * Sends the credentials to POST /api/login, retrieves a Sanctum token on success,
- * the server answers with an HttpOnly session cookie, then it redirects to the dashboard.
+ * Sends the credentials to POST /api/login; on success the server answers with an HttpOnly session cookie, then it redirects to the dashboard.
  */
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
@@ -62,7 +61,7 @@ const loading = ref(false);
 const router = useRouter();
 
 /**
- * Submits the credentials to the login endpoint, stores the returned token on success.
+ * Submits the credentials to the login endpoint, records the session hint and role on success.
  *
  * @returns {Promise<void>}
  */
@@ -73,8 +72,8 @@ const login = async () => {
     error.value = '';
 
     try {
-        await axios.post('login', { email: email.value, password: password.value });
-        markLoggedIn();
+        const { data } = await axios.post('login', { email: email.value, password: password.value });
+        markLoggedIn(data.data?.role);
         router.push('/');
     } catch (err) {
         error.value =

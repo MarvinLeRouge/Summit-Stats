@@ -75,3 +75,18 @@ La liste des activités est paginée et filtrable de la même façon que le
 tableau de bord de progression, avec des statistiques résumées par activité
 pour parcourir votre historique d'un coup d'œil avant d'en ouvrir une en
 particulier.
+
+## Partager des activités
+
+En tant que propriétaire, ouvrez une activité : le panneau "Partagé avec"
+liste les comptes lecteurs avec une case à cocher chacun. Cocher ou décocher
+une case enregistre immédiatement ; si l'enregistrement échoue, les cases
+reviennent à leur état précédent et une erreur s'affiche. Les comptes
+lecteurs sont créés par l'administrateur avec `php artisan viewer:create`.
+
+## Accès en lecture seule
+
+Un compte lecteur affiche un bandeau "Lecture seule" sous le menu. Il ne
+liste que les activités partagées avec lui, avec statistiques, profil, carte
+et graphes de progression complets, mais sans bouton d'import, de
+modification, de suppression ni de recalcul.

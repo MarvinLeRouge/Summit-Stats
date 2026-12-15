@@ -34,6 +34,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Share activities with chosen viewers
 
+- Add read-only viewer mode and activity sharing panel
+
 
 ### Changed
 
@@ -399,6 +401,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Hide internal fields from activity responses (FEAT-008)
 
 - Keep same-titled activities in progression stats (FEAT-008)
+
+- Set the seeded viewer role with forceFill (FEAT-009)
 
 ## [3.0.0] — 2026-04-02
 

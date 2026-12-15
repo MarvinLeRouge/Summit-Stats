@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import axios from 'axios';
 import Login from '@/pages/Login.vue';
-import { hasSession } from '@/helpers/session';
+import { hasSession, isViewer } from '@/helpers/session';
 
 const push = vi.fn();
 vi.mock('vue-router', () => ({ useRouter: () => ({ push }) }));
@@ -45,6 +45,17 @@ describe('Login', () => {
         expect(hasSession()).toBe(true);
         expect(axios.defaults.headers.common.Authorization).toBeUndefined();
         expect(push).toHaveBeenCalledWith('/');
+    });
+
+    it('records the viewer role returned at login', async () => {
+        axios.post.mockResolvedValueOnce({ data: { data: { name: 'Bea', role: 'viewer' } } });
+        const wrapper = mount(Login);
+
+        await fill(wrapper, 'bea@example.com', 'secret123');
+        await wrapper.find('button').trigger('click');
+        await flushPromises();
+
+        expect(isViewer()).toBe(true);
     });
 
     it('submits with Enter from the password field', async () => {

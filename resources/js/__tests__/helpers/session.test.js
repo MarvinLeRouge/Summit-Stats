@@ -23,4 +23,22 @@ describe('session hint', () => {
         markLoggedOut();
         expect(hasSession()).toBe(false);
     });
+
+    it('records the role at login and forgets it on logout', async () => {
+        const { isViewer, markLoggedIn, markLoggedOut } = await import('@/helpers/session');
+
+        markLoggedIn('viewer');
+        expect(isViewer()).toBe(true);
+        markLoggedOut();
+        expect(isViewer()).toBe(false);
+    });
+
+    it('treats a session without a stored role as an owner', async () => {
+        const { isViewer, markLoggedIn } = await import('@/helpers/session');
+
+        markLoggedIn();
+        expect(isViewer()).toBe(false);
+        markLoggedIn('owner');
+        expect(isViewer()).toBe(false);
+    });
 });

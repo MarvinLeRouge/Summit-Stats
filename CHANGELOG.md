@@ -394,6 +394,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Stop mass-assigning the user role (FEAT-007)
 
+- Hide internal fields from activity responses (FEAT-008)
+
 ## [3.0.0] — 2026-04-02
 
 ### Added

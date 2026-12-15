@@ -29,6 +29,9 @@ class Activity extends Model
         'pct_descent_lt5', 'pct_descent_5_15', 'pct_descent_15_25', 'pct_descent_25_35', 'pct_descent_gt35',
     ];
 
+    /** Server-side file path and owner id: never sent to clients, viewers included. */
+    protected $hidden = ['gpx_path', 'user_id'];
+
     protected $casts = [
         'date' => 'date',
         'distance_km' => 'float',

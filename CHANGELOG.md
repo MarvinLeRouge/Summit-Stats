@@ -32,6 +32,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Add read-only viewer role and viewer management commands
 
+- Share activities with chosen viewers
+
 
 ### Changed
 
@@ -393,6 +395,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Stop seeding the default owner test account (FEAT-007)
 
 - Stop mass-assigning the user role (FEAT-007)
+
+- Hide internal fields from activity responses (FEAT-008)
+
+- Keep same-titled activities in progression stats (FEAT-008)
 
 ## [3.0.0] — 2026-04-02
 

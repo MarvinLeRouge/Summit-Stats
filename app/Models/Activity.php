@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Activity extends Model
@@ -26,6 +28,9 @@ class Activity extends Model
         // Répartition descente par classe de pente
         'pct_descent_lt5', 'pct_descent_5_15', 'pct_descent_15_25', 'pct_descent_25_35', 'pct_descent_gt35',
     ];
+
+    /** Server-side file path and owner id: never sent to clients, viewers included. */
+    protected $hidden = ['gpx_path', 'user_id'];
 
     protected $casts = [
         'date' => 'date',
@@ -97,5 +102,27 @@ class Activity extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Viewers the owner shared the activity with.
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function viewers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'activity_viewer')->withTimestamps();
+    }
+
+    /**
+     * Restricts the query to the activities the user may read: their own and those shared with them.
+     *
+     * @param  Builder<Activity>  $query
+     */
+    public function scopeVisibleTo(Builder $query, User $user): void
+    {
+        $query->where(fn (Builder $q) => $q
+            ->where('user_id', $user->id)
+            ->orWhereHas('viewers', fn (Builder $v) => $v->whereKey($user->id)));
     }
 }

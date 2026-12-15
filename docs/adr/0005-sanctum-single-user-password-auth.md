@@ -23,3 +23,7 @@ Use Laravel Sanctum for API authentication (Bearer tokens, no sessions, consiste
 FEAT-004 replaced the password-only login with email and password: the endpoint now looks up the user by email (case-insensitive) instead of taking the first user, as the first step towards a second identity. Unknown email and wrong password get the same 401 answer.
 
 FEAT-006 then moved the web app from Bearer tokens to the Sanctum SPA session (see [0010](0010-sanctum-spa-session-cookie.md)).
+
+## Update (2026-12-15)
+
+FEAT-007 and FEAT-008 add read-only viewer accounts with per-activity sharing, see [0011](0011-per-viewer-activity-sharing.md). The single-user assumption no longer holds; there is still no registration endpoint.

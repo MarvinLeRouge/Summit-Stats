@@ -2,8 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Activity;
+use Closure;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StatsRequest extends FormRequest
 {
@@ -26,8 +27,12 @@ class StatsRequest extends FormRequest
             'metric' => ['required', 'in:avg_speed_kmh,avg_speed_moving_kmh,avg_ascent_speed_mh,avg_flat_speed_kmh,avg_descent_speed_kmh,avg_descent_rate_mh,elevation_gain,distance_km'],
             'type' => ['nullable', 'in:randonnee,trail'],
             'environment' => ['nullable', 'in:urbain,campagne,montagne'],
-            // Scoped to the user: someone else's id fails exactly like a missing one
-            'activity_id' => ['nullable', 'integer', 'between:1,'.PHP_INT_MAX, Rule::exists('activities', 'id')->where('user_id', $this->user()?->id)],
+            // Scoped to what the user may read: any other id fails exactly like a missing one
+            'activity_id' => ['bail', 'nullable', 'integer', 'between:1,'.PHP_INT_MAX, function (string $attribute, mixed $value, Closure $fail) {
+                if (! Activity::visibleTo($this->user())->whereKey($value)->exists()) {
+                    $fail('validation.exists')->translate();
+                }
+            }],
             'date_from' => ['nullable', 'date'],
             'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
             'slope_class' => ['nullable', 'in:lt5,5_15,15_25,25_35,gt35'],

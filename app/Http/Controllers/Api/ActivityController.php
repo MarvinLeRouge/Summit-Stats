@@ -24,11 +24,11 @@ class ActivityController extends Controller
     ) {}
 
     /**
-     * Retourne la liste paginée des activités de l'utilisateur connecté avec filtres optionnels.
+     * Retourne la liste paginée des activités visibles par l'utilisateur connecté (les siennes et celles partagées avec lui) avec filtres optionnels.
      */
     public function index(Request $request): JsonResponse
     {
-        $activities = $request->user()->activities()
+        $activities = Activity::visibleTo($request->user())
             ->when(request('type'), fn ($q, $v) => $q->where('type', $v))
             ->when(request('environment'), fn ($q, $v) => $q->where('environment', $v))
             ->when(request('date_from'), fn ($q, $v) => $q->whereDate('date', '>=', $v))
@@ -108,11 +108,17 @@ class ActivityController extends Controller
     }
 
     /**
-     * Retourne le détail d'une activité avec ses segments.
+     * Retourne le détail d'une activité avec ses segments, et la liste de ses lecteurs pour son propriétaire seulement.
      */
-    public function show(Activity $activity): JsonResponse
+    public function show(Request $request, Activity $activity): JsonResponse
     {
-        return $this->success($activity->load('segments'));
+        $activity->load('segments');
+
+        if ($request->user()->can('share', $activity)) {
+            $activity->load('viewers:id,name');
+        }
+
+        return $this->success($activity);
     }
 
     /**

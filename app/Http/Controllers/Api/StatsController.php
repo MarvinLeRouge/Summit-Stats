@@ -44,15 +44,15 @@ class StatsController extends Controller
         $metric = $request->input('metric');
 
         // Récupérer les activités filtrées
-        $activityIds = $request->user()->activities()
+        $activityIds = Activity::visibleTo($request->user())
             ->when($request->type, fn ($q, $v) => $q->where('type', $v))
             ->when($request->environment, fn ($q, $v) => $q->where('environment', $v))
             ->when($request->activity_id, fn ($q, $v) => $q->where('id', $v))
             ->when($request->date_from, fn ($q, $v) => $q->whereDate('date', '>=', $v))
             ->when($request->date_to, fn ($q, $v) => $q->whereDate('date', '<=', $v))
             ->orderBy('date')
-            ->pluck('id', 'title')
-            ->toArray();
+            ->pluck('id')
+            ->all();
 
         if (empty($activityIds)) {
             return $this->success([], 200)->header('X-Meta', json_encode([
@@ -85,7 +85,7 @@ class StatsController extends Controller
     private function getSegmentMetric(StatsRequest $request, array $activityIds, string $metric): array
     {
         $segments = Segment::query()
-            ->whereIn('activity_id', array_values($activityIds))
+            ->whereIn('activity_id', $activityIds)
             ->when($request->slope_class, fn ($q, $v) => $q->where('slope_class', $v))
             ->when($request->slope_min !== null, fn ($q) => $q->where('avg_slope_pct', '>=', $request->slope_min))
             ->when($request->slope_max !== null, fn ($q) => $q->where('avg_slope_pct', '<=', $request->slope_max))
@@ -117,7 +117,7 @@ class StatsController extends Controller
     private function getActivityMetric(StatsRequest $request, array $activityIds, string $metric): array
     {
         return Activity::query()
-            ->whereIn('id', array_values($activityIds))
+            ->whereIn('id', $activityIds)
             ->when($request->slope_min || $request->slope_max || $request->slope_class, function ($q) use ($request) {
                 // Filtrer les activités qui ont au moins un segment dans l'intervalle de pente
                 $q->whereHas('segments', function ($sq) use ($request) {

@@ -16,9 +16,11 @@
 | `POST` | `/api/activities/{id}/recalculate` | Session or Bearer | Recalculate stats from raw GPX |
 | `GET` | `/api/activities/{id}/track` | Session or Bearer | Raw track points (map + elevation profile) |
 | `GET` | `/api/stats` | Session or Bearer | Progression data for charts |
+| `GET` | `/api/viewers` | Session or Bearer | Viewer accounts the owner can share with (owner only, 403 for a viewer) |
+| `PUT` | `/api/activities/{id}/viewers` | Session or Bearer | Replace the viewers an activity is shared with, body `{"viewer_ids": [..]}` (owner of the activity only) |
 | `POST` | `/api/{tunnelPath}` | None | Sentry relay for browser error events, see [operations](../operations.md#error-tracking-sentry) |
 
-Activity routes and `/api/stats` only see the logged-in user's activities: an activity id owned by someone else answers `404`, like a missing one.
+Activity routes and `/api/stats` only see the activities the logged-in user may read: their own, plus, for a viewer, those shared with them. Any other activity id answers `404`, like a missing one. Writes (import, update, delete, recalculate, sharing) are reserved to the owner of the activity and answer `403` to a viewer. The activity detail includes the `viewers` list for its owner only.
 
 **Example: `/api/stats`**
 

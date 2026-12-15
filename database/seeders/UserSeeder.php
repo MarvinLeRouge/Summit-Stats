@@ -29,6 +29,11 @@ class UserSeeder extends Seeder
             ]
         );
 
+        // Only a freshly created account is promoted: an existing one keeps its role
+        if ($user->wasRecentlyCreated) {
+            $user->forceFill(['role' => 'owner'])->save();
+        }
+
         // Révoquer les tokens existants
         $user->tokens()->delete();
 

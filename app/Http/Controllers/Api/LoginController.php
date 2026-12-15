@@ -52,7 +52,7 @@ class LoginController extends Controller
         Auth::guard('web')->login($user);
         $request->session()->regenerate();
 
-        return $this->success(['name' => $user->name]);
+        return $this->success(['name' => $user->name, 'role' => $user->role]);
     }
 
     /**

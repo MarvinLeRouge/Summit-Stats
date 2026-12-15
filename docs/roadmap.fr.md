@@ -46,7 +46,10 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] Audit et optimisation du pipeline CI
 
 **Phase 2 - Partage en lecture seule (cible v4.0.0)**
-- [ ] Comptes lecteurs en lecture seule avec contrôle de visibilité par activité
+- Phase 2a - Comptes lecteurs en lecture seule avec contrôle de visibilité par activité
+  - [x] FEAT-007 - Rôle lecteur : `users.role` (owner ou viewer, les utilisateurs existants deviennent propriétaires), ActivityPolicy bloquant toutes les routes d'écriture pour les lecteurs, commandes `viewer:create` et `viewer:revoke`, rôle renvoyé au login
+  - [ ] FEAT-008 - Partage d'activités par lecteur : pivot `activity_viewer`, activités partagées visibles par leurs lecteurs (liste, détail, trace, stats), API propriétaire pour lister les lecteurs et définir les partages d'une activité
+  - [ ] FEAT-009 - Interface lecteur : bandeau lecture seule et aucun contrôle d'écriture pour les lecteurs, cases "Partagé avec" sur la page d'une activité pour le propriétaire, docs
 - [ ] Flux d'invitation et d'activation par email (Brevo)
 - [ ] Compte démo public en lecture seule
 

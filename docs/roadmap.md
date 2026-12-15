@@ -46,7 +46,10 @@ Full plan: `docs/work-in-progress/v4-action-plan.md` (local file, not tracked in
 - [x] CI pipeline audit and optimization
 
 **Phase 2 - Read-only sharing (target v4.0.0)**
-- [ ] Read-only viewer accounts with per-activity visibility control
+- Phase 2a - Read-only viewer accounts with per-activity visibility control
+  - [x] FEAT-007 - Viewer role: `users.role` (owner or viewer, existing users become owners), ActivityPolicy blocking every write route for viewers, `viewer:create` and `viewer:revoke` commands, role returned at login
+  - [ ] FEAT-008 - Per-viewer activity sharing: `activity_viewer` pivot, shared activities visible to their viewers (list, detail, track, stats), owner API to list viewers and set an activity's shares
+  - [ ] FEAT-009 - Viewer UI: read-only banner and no write controls for viewers, "Shared with" checkboxes on the activity page for the owner, docs
 - [ ] Email invite and activation flow (Brevo)
 - [ ] Public read-only demo account
 

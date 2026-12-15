@@ -21,7 +21,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
+     * The attributes that are mass assignable. The role is not: it is set explicitly with forceFill.
      *
      * @var list<string>
      */
@@ -52,6 +52,14 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Whether the user owns data and may write it ("owner" role), as opposed to a read-only "viewer".
+     */
+    public function isOwner(): bool
+    {
+        return $this->role === 'owner';
     }
 
     /**

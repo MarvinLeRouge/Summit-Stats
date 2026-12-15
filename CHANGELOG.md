@@ -400,6 +400,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Keep same-titled activities in progression stats (FEAT-008)
 
+- Set the seeded viewer role with forceFill (FEAT-009)
+
 ## [3.0.0] — 2026-04-02
 
 ### Added

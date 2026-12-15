@@ -100,7 +100,8 @@ jobs:
             require 'vendor/autoload.php';
             \$app = require 'bootstrap/app.php';
             \$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
-            \$viewer = App\Models\User::create(['name' => 'E2E Viewer', 'email' => 'viewer@summit-stats.test', 'password' => Illuminate\Support\Str::random(32), 'role' => 'viewer']);
+            \$viewer = (new App\Models\User(['name' => 'E2E Viewer', 'email' => 'viewer@summit-stats.test', 'password' => Illuminate\Support\Str::random(32)]))->forceFill(['role' => 'viewer']);
+            \$viewer->save();
             App\Models\Activity::orderBy('id')->first()->viewers()->attach(\$viewer);
             echo \$viewer->createToken('ci-e2e-viewer')->plainTextToken;
           ")

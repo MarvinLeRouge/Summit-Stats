@@ -9,7 +9,7 @@ class RevokeViewer extends Command
 {
     protected $signature = 'viewer:revoke {email}';
 
-    protected $description = 'Delete a viewer account and its API tokens';
+    protected $description = 'Delete a viewer account, its API tokens and its shares';
 
     /**
      * Deletes the viewer matching the email (case-insensitive). Owners are refused: deleting one

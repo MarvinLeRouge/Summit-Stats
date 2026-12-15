@@ -32,6 +32,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Add read-only viewer role and viewer management commands
 
+- Share activities with chosen viewers
+
 
 ### Changed
 

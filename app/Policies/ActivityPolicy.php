@@ -30,4 +30,12 @@ class ActivityPolicy
     {
         return $this->update($user, $activity);
     }
+
+    /**
+     * Choosing who may read an activity is reserved to the owner who uploaded it.
+     */
+    public function share(User $user, Activity $activity): bool
+    {
+        return $this->update($user, $activity);
+    }
 }

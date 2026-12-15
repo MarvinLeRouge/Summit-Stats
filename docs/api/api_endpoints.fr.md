@@ -16,9 +16,11 @@
 | `POST` | `/api/activities/{id}/recalculate` | Session ou Bearer | Recalcul des stats depuis le GPX brut |
 | `GET` | `/api/activities/{id}/track` | Session ou Bearer | Points GPS bruts (carte + profil altimétrique) |
 | `GET` | `/api/stats` | Session ou Bearer | Données de progression pour graphes |
+| `GET` | `/api/viewers` | Session ou Bearer | Comptes lecteurs avec qui le propriétaire peut partager (propriétaire uniquement, 403 pour un lecteur) |
+| `PUT` | `/api/activities/{id}/viewers` | Session ou Bearer | Remplace les lecteurs avec qui l'activité est partagée, corps `{"viewer_ids": [..]}` (propriétaire de l'activité uniquement) |
 | `POST` | `/api/{tunnelPath}` | Aucune | Relais Sentry des erreurs du navigateur, voir [opérations](../operations.fr.md#suivi-des-erreurs-sentry) |
 
-Les routes d'activités et `/api/stats` ne voient que les activités de l'utilisateur connecté : l'id d'une activité appartenant à un autre répond `404`, comme une activité inexistante.
+Les routes d'activités et `/api/stats` ne voient que les activités que l'utilisateur connecté peut lire : les siennes, plus, pour un lecteur, celles partagées avec lui. Tout autre id d'activité répond `404`, comme une activité inexistante. Les écritures (import, modification, suppression, recalcul, partage) sont réservées au propriétaire de l'activité et répondent `403` à un lecteur. Le détail d'une activité inclut la liste `viewers` pour son propriétaire uniquement.
 
 **Exemple : `/api/stats`**
 

@@ -44,7 +44,7 @@ class StatsController extends Controller
         $metric = $request->input('metric');
 
         // Récupérer les activités filtrées
-        $activityIds = $request->user()->activities()
+        $activityIds = Activity::visibleTo($request->user())
             ->when($request->type, fn ($q, $v) => $q->where('type', $v))
             ->when($request->environment, fn ($q, $v) => $q->where('environment', $v))
             ->when($request->activity_id, fn ($q, $v) => $q->where('id', $v))

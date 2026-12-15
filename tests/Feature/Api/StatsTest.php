@@ -126,3 +126,15 @@ it('returns avg_speed_moving_kmh metric', function () {
 
     expect($response->json('data'))->toHaveCount(1);
 });
+
+it('keeps every activity when several share a title', function (string $metric) {
+    foreach (['2024-06-15', '2024-06-16'] as $date) {
+        $activity = Activity::factory()->for($this->user)->create(['title' => 'Col', 'date' => $date]);
+        Segment::factory()->create(['activity_id' => $activity->id, 'avg_ascent_speed_mh' => 500]);
+    }
+
+    $this->withToken($this->token)
+        ->getJson("/api/stats?metric={$metric}")
+        ->assertOk()
+        ->assertJsonCount(2, 'data');
+})->with(['avg_ascent_speed_mh', 'elevation_gain']);

@@ -128,3 +128,16 @@ it('removes the shares of a deleted viewer or activity', function () {
 
     $this->assertDatabaseCount('activity_viewer', 0);
 });
+
+it('hides the file path and the owner id from a viewer', function () {
+    $this->shared->update(['gpx_path' => 'gpx/secret.gpx']);
+
+    $this->getJson("/api/activities/{$this->shared->id}")
+        ->assertOk()
+        ->assertJsonMissingPath('data.gpx_path')
+        ->assertJsonMissingPath('data.user_id');
+    $this->getJson('/api/activities')
+        ->assertOk()
+        ->assertJsonMissingPath('data.data.0.gpx_path')
+        ->assertJsonMissingPath('data.data.0.user_id');
+});

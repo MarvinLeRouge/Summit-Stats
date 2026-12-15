@@ -333,6 +333,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Describe the parallel path-filtered ci jobs (DOCS-002)
 
+- Set seed credentials where env() reads them first (FEAT-007)
+
 
 ### Fixed
 

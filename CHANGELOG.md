@@ -341,6 +341,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Adopt the standard pull request template (CHORE-009)
 
+- Bump the composer-minor-patch group across 1 directory with 2 updates
+
+- Bump the npm-minor-patch group across 1 directory with 15 updates
+
+- Bump actions/setup-node
+
+- Bump composer from 2.10 to 2.11
+
 
 ### Fixed
 

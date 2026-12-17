@@ -339,6 +339,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Set seed credentials where env() reads them first (FEAT-007)
 
+- Adopt the standard pull request template (CHORE-009)
+
 
 ### Fixed
 

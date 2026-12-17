@@ -93,5 +93,7 @@ By contributing, you agree that your contributions will be licensed under the pr
 
 ## Pull requests
 
-- One feature or fix per PR
+- Title: `type(scope): summary (TYPE-NNN)`, the Conventional Commits summary plus the roadmap task ID, 72 characters at most.
+- Description: the sections of `.github/pull_request_template.md`, in order: `Summary`, `After merge` (only when there are manual steps), `Test plan`.
+- One task per pull request.
 - All new code must have tests

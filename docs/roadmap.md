@@ -89,6 +89,7 @@ Full plan: `docs/work-in-progress/v4-action-plan.md` (local file, not tracked in
 - [x] FIX-007 - Patch the critical cross-spawn advisory (GHSA-ghv9-86vm-4v8m, command injection on Windows) in the npm lockfile: cross-spawn 7.0.6 -> 7.1.2, lockfile only, the CI audit gate would fail every PR
 - [x] FIX-008 - Patch the new composer advisories failing the CI security gate on main (laravel/framework 13.46, symfony 8.2.1, guzzle 8.7, carbon 3.15.2, league/commonmark 2.10.12), lockfile only
 - [x] CHORE-009 - Standard pull request template and PR title rule in CONTRIBUTING
+- [x] CHORE-010 - Dependabot waits 7 days before proposing a newly published version (`cooldown` on every ecosystem), against malicious or unstable releases pulled in on day one; security updates are not delayed
 
 ## Section 6 - Observability
 

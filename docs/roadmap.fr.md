@@ -90,6 +90,7 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] FIX-008 - Corriger les nouvelles alertes composer qui font échouer le contrôle de sécurité CI sur main (laravel/framework 13.46, symfony 8.2.1, guzzle 8.7, carbon 3.15.2, league/commonmark 2.10.12), lockfile uniquement
 - [x] CHORE-009 - Modèle de pull request standard et règle de titre de PR dans CONTRIBUTING
 - [x] CHORE-010 - Dependabot attend 7 jours avant de proposer une version tout juste publiée (`cooldown` sur chaque écosystème), contre les versions malveillantes ou instables reprises dès le premier jour ; les mises à jour de sécurité ne sont pas retardées
+- [x] FIX-009 - Corriger les alertes composer qui font échouer le contrôle de sécurité CI sur main (composants symfony 8.2.2, dont les CVE critiques CVE-2026-149647/149648 de psr-http-message-bridge, guzzle 8.8.1, league/commonmark 2.11.1), lockfile uniquement
 
 ## Section 6 - Observabilité
 

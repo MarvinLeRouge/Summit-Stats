@@ -90,6 +90,7 @@ Full plan: `docs/work-in-progress/v4-action-plan.md` (local file, not tracked in
 - [x] FIX-008 - Patch the new composer advisories failing the CI security gate on main (laravel/framework 13.46, symfony 8.2.1, guzzle 8.7, carbon 3.15.2, league/commonmark 2.10.12), lockfile only
 - [x] CHORE-009 - Standard pull request template and PR title rule in CONTRIBUTING
 - [x] CHORE-010 - Dependabot waits 7 days before proposing a newly published version (`cooldown` on every ecosystem), against malicious or unstable releases pulled in on day one; security updates are not delayed
+- [x] FIX-009 - Patch the composer advisories failing the CI security gate on main (symfony components 8.2.2 including the critical psr-http-message-bridge CVE-2026-149647/149648, guzzle 8.8.1, league/commonmark 2.11.1), lockfile only
 
 ## Section 6 - Observability
 

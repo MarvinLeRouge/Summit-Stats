@@ -349,6 +349,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Bump composer from 2.10 to 2.11
 
+- Update CHANGELOG.md (#233)
+
+- Wait 7 days before proposing new versions (CHORE-010)
+
 
 ### Fixed
 
@@ -413,6 +417,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Keep same-titled activities in progression stats (FEAT-008)
 
 - Set the seeded viewer role with forceFill (FEAT-009)
+
+- Patch the composer advisories failing the ci security gate (FIX-009)
 
 ## [3.0.0] — 2026-04-02
 

@@ -353,6 +353,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Wait 7 days before proposing new versions (CHORE-010)
 
+- Align introduction with the portfolio
+
 
 ### Fixed
 

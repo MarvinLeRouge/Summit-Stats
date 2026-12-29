@@ -92,6 +92,7 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] CHORE-010 - Dependabot attend 7 jours avant de proposer une version tout juste publiée (`cooldown` sur chaque écosystème), contre les versions malveillantes ou instables reprises dès le premier jour ; les mises à jour de sécurité ne sont pas retardées
 - [x] FIX-009 - Corriger les alertes composer qui font échouer le contrôle de sécurité CI sur main (composants symfony 8.2.2, dont les CVE critiques CVE-2026-149647/149648 de psr-http-message-bridge, guzzle 8.8.1, league/commonmark 2.11.1), lockfile uniquement
 - [x] DOCS-003 - Aligner l'introduction du README sur les autres projets du portfolio (menu de langue, titre, accroche, badges de stack et de qualité, Concept)
+- [x] FIX-010 - Conserver la couverture de la partie que la CI n'a pas lancée (flags Codecov), pour que son badge README n'affiche plus « unknown »
 
 ## Section 6 - Observabilité
 

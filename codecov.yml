@@ -1,5 +1,6 @@
 flag_management:
   default_rules:
+    carryforward: true
     ignore:
       # DDL and fixture data — no business logic
       - "database/migrations/**"
@@ -15,6 +16,7 @@ flag_management:
 
 flags:
   frontend:
+    carryforward: true
     paths:
       - "resources/js/**"
     ignore:

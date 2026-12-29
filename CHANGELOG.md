@@ -422,6 +422,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Patch the composer advisories failing the ci security gate (FIX-009)
 
+- Carry forward coverage of the part CI did not run
+
+- Patch composer advisories failing the CI security gate
+
 ## [3.0.0] — 2026-04-02
 
 ### Added

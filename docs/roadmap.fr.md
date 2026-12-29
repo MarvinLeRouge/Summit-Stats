@@ -93,6 +93,7 @@ Plan complet : `docs/work-in-progress/v4-action-plan.md` (fichier local, non ver
 - [x] FIX-009 - Corriger les alertes composer qui font échouer le contrôle de sécurité CI sur main (composants symfony 8.2.2, dont les CVE critiques CVE-2026-149647/149648 de psr-http-message-bridge, guzzle 8.8.1, league/commonmark 2.11.1), lockfile uniquement
 - [x] DOCS-003 - Aligner l'introduction du README sur les autres projets du portfolio (menu de langue, titre, accroche, badges de stack et de qualité, Concept)
 - [x] FIX-010 - Conserver la couverture de la partie que la CI n'a pas lancée (flags Codecov), pour que son badge README n'affiche plus « unknown »
+- [x] FIX-011 - Corriger les alertes composer qui font échouer le contrôle de sécurité CI (egulias/email-validator 4.0.7, league/commonmark 2.12.1, nesbot/carbon 3.17.0, nette/utils 4.1.7), lockfile uniquement
 
 ## Section 6 - Observabilité
 

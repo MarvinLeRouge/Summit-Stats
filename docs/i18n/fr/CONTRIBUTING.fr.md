@@ -28,7 +28,7 @@ php artisan migrate
 php artisan db:seed --class=UserSeeder
 ```
 
-Créer `.env.testing` avec `DB_DATABASE=:memory:` pour des tests isolés.
+Les tests tournent sur une base SQLite en mémoire (`phpunit.xml`), sans configuration supplémentaire.
 
 ## Lancer les tests
 

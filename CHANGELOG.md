@@ -355,6 +355,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Align introduction with the portfolio
 
+- Align sections with the portfolio
+
 
 ### Fixed
 

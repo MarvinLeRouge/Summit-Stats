@@ -5,7 +5,7 @@
 # Guide développeur backend
 
 Ce guide couvre les conventions de développement backend au quotidien. Voir
-la [section architecture du README](../../README.md#architecture) pour la
+la [section architecture du README](../../README.fr.md#️-architecture) pour la
 carte des modules, et
 [docs/api/api_endpoints.md](../api/api_endpoints.md) pour la référence
 complète des routes.

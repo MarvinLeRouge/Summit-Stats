@@ -5,7 +5,7 @@
 # Backend developer guide
 
 This guide covers day-to-day backend development conventions. See the
-[README's architecture section](../../README.md#architecture) for the module
+[README's architecture section](../../README.md#️-architecture) for the module
 map, and [docs/api/api_endpoints.md](../api/api_endpoints.md) for the full
 route reference.
 
